@@ -47,11 +47,11 @@ public class CategoryComponent extends Component {
 
         int color;
         if (selected) {
-            color = isLight ? new Color(100, 100, 255).getRGB() : new Color(60, 60, 180).getRGB();
+            color = isLight ? new Color(225, 228, 230).getRGB() : new Color(48, 48, 48).getRGB();
         } else if (isHovered) {
-            color = isLight ? new Color(200, 200, 200).getRGB() : new Color(120, 120, 120).getRGB();
+            color = isLight ? new Color(238, 238, 238).getRGB() : new Color(42, 42, 42).getRGB();
         } else {
-            color = isLight ? new Color(180, 180, 180).getRGB() : new Color(80, 80, 80).getRGB();
+            color = isLight ? new Color(248, 248, 248).getRGB() : new Color(25, 25, 25).getRGB();
         }
 
         if (LiquidGlassStyle.isEnabled()) {

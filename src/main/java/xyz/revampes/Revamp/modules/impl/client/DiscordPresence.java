@@ -13,7 +13,7 @@ import com.google.gson.JsonObject;
 
 import xyz.revampes.Revamp.Frosty;
 import xyz.revampes.Revamp.modules.Module;
-import xyz.revampes.Revamp.settings.impl.ButtonSetting;
+import xyz.revampes.Revamp.settings.impl.ActionButtonSetting;
 import xyz.revampes.Revamp.utility.LocationUtils;
 import xyz.revampes.Revamp.utility.Utils;
 
@@ -22,8 +22,8 @@ public class DiscordPresence extends Module {
     private static final String REPOSITORY_URL = "https://github.com/Revampes/Revampes-26.2";
     private static final String DOWNLOAD_URL = REPOSITORY_URL + "/releases/latest";
 
-    public final ButtonSetting repository;
-    public final ButtonSetting download;
+    public final ActionButtonSetting repository;
+    public final ActionButtonSetting download;
     private final DiscordIpcClient discord = new DiscordIpcClient();
     private long sessionStartedAt;
     private long lastSnapshotAt;
@@ -31,8 +31,8 @@ public class DiscordPresence extends Module {
 
     public DiscordPresence() {
         super("Discord Presence", "Discord状态", category.Client);
-        repository = new ButtonSetting("Open repository", "打开仓库", () -> openLink(REPOSITORY_URL));
-        download = new ButtonSetting("Open downloads", "打开下载页", () -> openLink(DOWNLOAD_URL));
+        repository = new ActionButtonSetting("Open repository", "打开仓库", () -> openLink(REPOSITORY_URL));
+        download = new ActionButtonSetting("Open downloads", "打开下载页", () -> openLink(DOWNLOAD_URL));
         registerSetting(repository);
         registerSetting(download);
         defaultEnabled = true;

@@ -9,6 +9,7 @@ import xyz.revampes.Revamp.gui.component.Component;
 import xyz.revampes.Revamp.modules.ModuleManager;
 import xyz.revampes.Revamp.modules.impl.client.UI;
 import xyz.revampes.Revamp.settings.Setting;
+import xyz.revampes.Revamp.settings.impl.ActionButtonSetting;
 import xyz.revampes.Revamp.utility.RenderUtils;
 
 import java.util.ArrayList;
@@ -41,6 +42,10 @@ public class ModuleComponent extends Component {
                 settingComponents.add(new KeyBindComponent((xyz.revampes.Revamp.settings.impl.KeyBindSetting) setting,
                         x + 5, settingY, width - 10, height - 5));
                 settingY += height - 5 + 2;
+            } else if (setting instanceof ActionButtonSetting) {
+                settingComponents.add(new ActionButtonComponent((ActionButtonSetting) setting,
+                        x + 5, settingY, width - 10, height - 5));
+                settingY += height - 5 + 2;
             } else if (setting instanceof xyz.revampes.Revamp.settings.impl.ButtonSetting) {
                 settingComponents.add(new ButtonComponent((xyz.revampes.Revamp.settings.impl.ButtonSetting) setting,
                         x + 5, settingY, width - 10, height - 5));
@@ -51,6 +56,10 @@ public class ModuleComponent extends Component {
                 settingY += height - 5 + 2;
             } else if (setting instanceof xyz.revampes.Revamp.settings.impl.SelectSetting) {
                 settingComponents.add(new SelectComponent((xyz.revampes.Revamp.settings.impl.SelectSetting) setting,
+                        x + 5, settingY, width - 10, height - 5));
+                settingY += height - 5 + 2;
+            } else if (setting instanceof xyz.revampes.Revamp.settings.impl.MultiSelectSetting) {
+                settingComponents.add(new MultiSelectComponent((xyz.revampes.Revamp.settings.impl.MultiSelectSetting) setting,
                         x + 5, settingY, width - 10, height - 5));
                 settingY += height - 5 + 2;
             } else if (setting instanceof xyz.revampes.Revamp.settings.impl.InputSetting) {
@@ -68,62 +77,28 @@ public class ModuleComponent extends Component {
     @Override
     public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         isHovered = mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height;
-
         boolean isLight = UI.clickGuiColor.getValue() == 0;
         boolean isDangerous = ModuleManager.isDangerousModule(this.module);
-
-        int bgColor = isLight ? (module.isEnabled() ? new Color(220, 220, 255).getRGB() : new Color(240,240, 240).getRGB()) : (module.isEnabled() ? new Color(100, 100, 180).getRGB() : new Color(60,60, 60).getRGB());
-        if (LiquidGlassStyle.isEnabled()) {
-            LiquidGlassStyle.drawControl(context, x, y, width, height, module.isEnabled(), isHovered);
-            if (isDangerous) {
-                RenderUtils.drawRoundedBorder(context, x, y, width, height, 5, 0xFFB01235);
-            }
-        } else {
-            RenderUtils.drawBorder(context, (int) x, (int) y, (int) width, (int) height, isDangerous ? 0xFFB01235 : (isLight ? 0xFF000000 : 0xFFFFFFFF));
-            context.fill((int) x + 1, (int) y + 1, (int) (x + width - 1), (int) (y + height - 1), bgColor);
-            context.fill((int) x + 2, (int) (y + height), (int) (x + width - 2), (int) (y + height + 2), isLight ? 0x60000000 : 0x60FFFFFF);
-        }
-
-        context.text(mc.font, module.getTransName(), (int) (x + 5), (int) (y + height / 2 - 4), module.isHidden() ? new Color(255, 100, 100).getRGB() : LiquidGlassStyle.isEnabled() ? LiquidGlassStyle.textColor() : isLight ? Color.BLACK.getRGB() : Color.WHITE.getRGB(), false);
-
-        boolean showDescription = false;
-        boolean descHovered = false;
-        if (!module.getDesc().isEmpty()) {
-            int descButtonX = (int) (x + width - 25);
-            int descButtonY = (int) y + 2;
-            int descButtonWidth = 20;
-            int descButtonHeight = (int) height - 4;
-
-            descHovered = mouseX >= descButtonX && mouseX <= descButtonX + descButtonWidth &&
-                    mouseY >= descButtonY && mouseY <= descButtonY + descButtonHeight;
-
-            int descButtonColor = isLight ? (descHovered ? new Color(200, 200, 200).getRGB() : new Color(180, 180, 180).getRGB()) : (descHovered ? new Color(100, 100, 100).getRGB() : new Color(180, 180, 180).getRGB());
-            if (LiquidGlassStyle.isEnabled()) {
-                LiquidGlassStyle.drawControl(context, descButtonX, descButtonY, descButtonWidth, descButtonHeight, false, descHovered);
-            } else {
-                context.fill(descButtonX, descButtonY, descButtonX + descButtonWidth, descButtonY + descButtonHeight, descButtonColor);
-            }
-            context.text(mc.font, net.minecraft.network.chat.Component.literal("?"), descButtonX + 6, descButtonY + (descButtonHeight / 2 - 4), LiquidGlassStyle.isEnabled() ? LiquidGlassStyle.textColor() : isLight ? Color.BLACK.getRGB() : Color.WHITE.getRGB(), false);
-
-            showDescription = descHovered;
-        }
-
-        if (expanded) {
-            float currentY = y + height + moduleSpacing;
-            for (Component component : settingComponents) {
-                if (component.isVisible()) {
-                    component.updatePosition(x + 5, currentY);
-                    if (LiquidGlassStyle.isEnabled()) {
-                        LiquidGlassStyle.drawControl(context, x + 5, currentY, width - 10,
-                                component.getHeight(), false, false);
-                    } else {
-                        context.fill((int) (x + 5), (int) currentY, (int) (x + width - 5), (int) (currentY + component.getHeight()), isLight ? new Color(230, 230, 230).getRGB() : new Color(70, 70, 70).getRGB());
-                    }
-                    component.render(context, mouseX, mouseY, delta);
-                    currentY += component.getHeight() + 2;
-                }
-            }
-        }
+        int background = isLight ? 0xFFFFFFFF : 0xFF202020;
+        int outline = isLight ? 0xFFE2E2E2 : 0xFF303030;
+        RenderUtils.drawRoundedRect(context, x, y, width, height, 8,
+                isHovered ? (isLight ? 0xFFFFFFFF : 0xFF252525) : background);
+        RenderUtils.drawRoundedBorder(context, x, y, width, height, 8,
+                isDangerous ? 0xFFB01235 : outline);
+        int text = module.isHidden() ? 0xFFFF7777 : (isLight ? 0xFF17191C : 0xFFF2F2F2);
+        context.text(mc.font, module.getTransName(), (int) (x + 11), (int) (y + 7), text, false);
+        String description = module.getDesc().isEmpty() ? module.moduleCategory().name() : module.getDesc();
+        List<FormattedCharSequence> lines = mc.font.split(net.minecraft.network.chat.Component.literal(description), (int) width - 58);
+        if (!lines.isEmpty()) context.text(mc.font, lines.get(0), (int) (x + 11), (int) (y + 22),
+                isLight ? 0xFF777777 : 0xFF858585, false);
+        float switchX = x + width - 38;
+        float switchY = y + (height - 16) / 2f;
+        boolean switchHover = mouseX >= switchX && mouseX <= switchX + 28 && mouseY >= switchY && mouseY <= switchY + 16;
+        RenderUtils.drawRoundedRect(context, switchX, switchY, 28, 16, 8,
+                module.isEnabled() ? (isLight ? 0xFF8A939A : 0xFFB4B4B4) : (isLight ? 0xFFDADADA : 0xFF3A3A3A));
+        RenderUtils.drawRoundedRect(context, module.isEnabled() ? switchX + 14 : switchX + 2, switchY + 2, 12, 12, 6,
+                module.isEnabled() ? 0xFFFFFFFF : (isLight ? 0xFFFFFFFF : 0xFF858585));
+        if (expanded) RenderUtils.drawRoundedBorder(context, x, y, width, getTotalHeight(), 8, outline);
     }
 
     @Override
@@ -133,42 +108,11 @@ public class ModuleComponent extends Component {
 
     @Override
     public void mouseClicked(double mouseX, double mouseY, int button) {
-        if (!module.getDesc().isEmpty()) {
-            int descButtonX = (int) (x + width - 25);
-            int descButtonY = (int) y + 2;
-            int descButtonWidth = 20;
-            int descButtonHeight = (int) height - 4;
-
-            if (mouseX >= descButtonX && mouseX <= descButtonX + descButtonWidth &&
-                    mouseY >= descButtonY && mouseY <= descButtonY + descButtonHeight) {
-                return;
-            }
-        }
-
-        if (mouseX >= x && mouseX <= x + width - (module.getDesc().isEmpty() ? 0 : 25) &&
-                mouseY >= y && mouseY <= y + height) {
-            if (button == 0 && module != ModuleManager.ui) {
-                module.toggle();
-            } else if (button == 1) {
-                expanded = !expanded;
-            } else if (button == 2) {
-                module.setHidden(!module.isHidden());
-            }
+        if (mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height) {
+            if (button == 0 && mouseX >= x + width - 44 && module != ModuleManager.ui) module.toggle();
+            else if (button == 0 || button == 1) expanded = !expanded;
+            else if (button == 2) module.setHidden(!module.isHidden());
             return;
-        }
-
-        if (expanded) {
-            float currentY = y + height + moduleSpacing;
-            for (Component component : settingComponents) {
-                if (component.isVisible()) {
-                    if (mouseX >= component.getX() && mouseX <= component.getX() + component.getWidth() &&
-                            mouseY >= component.getY() && mouseY <= component.getY() + component.getHeight()) {
-                        component.mouseClicked(mouseX, mouseY, button);
-                        break;
-                    }
-                    currentY += component.getHeight() + 2;
-                }
-            }
         }
     }
 
@@ -183,9 +127,14 @@ public class ModuleComponent extends Component {
     public float getTotalHeight() {
         if (!expanded) return height + moduleSpacing;
 
-        float total = height + moduleSpacing;
+        float total = height + 6;
         for (Component component : settingComponents) {
-            if (component.isVisible()) total += component.getHeight() + 2;
+            if (component.isVisible()) {
+                total += component.getHeight() + 3;
+                if (component instanceof ColorComponent color && color.isExpanded()) {
+                    total += color.getPickerHeight();
+                }
+            }
         }
         return total;
     }

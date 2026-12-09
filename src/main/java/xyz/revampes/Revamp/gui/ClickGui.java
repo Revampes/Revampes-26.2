@@ -15,11 +15,13 @@ import xyz.revampes.Revamp.gui.component.impl.ColorComponent;
 import xyz.revampes.Revamp.gui.component.impl.InputComponent;
 import xyz.revampes.Revamp.gui.component.impl.KeyBindComponent;
 import xyz.revampes.Revamp.gui.component.impl.ModuleComponent;
+import xyz.revampes.Revamp.gui.component.impl.MultiSelectComponent;
 import xyz.revampes.Revamp.gui.component.impl.SelectComponent;
 import xyz.revampes.Revamp.hud.HudEditorScreen;
 import xyz.revampes.Revamp.modules.Module;
 import xyz.revampes.Revamp.modules.ModuleManager;
 import xyz.revampes.Revamp.modules.impl.client.UI;
+import xyz.revampes.Revamp.utility.RenderUtils;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -38,34 +40,38 @@ public class ClickGui extends Screen {
     private boolean dragging;
     private float dragX, dragY;
     private static Module.category lastSelectedCategory = null;
-    private Module.category selectedCategory = Module.category.Client;
+    private Module.category selectedCategory = null;
     private final List<CategoryComponent> categoryComponents;
     private final List<ModuleComponent> moduleComponents;
     private KeyBindComponent listeningKeyBind;
     private InputComponent focusedInput;
     private float scrollOffset = 0f;
+    private float categoryScrollOffset = 0f;
     private float totalModuleHeight = 0f;
+    private String searchText = "";
+    private boolean searchFocused;
 
     public ClickGui() {
         super(Component.literal("Frosty"));
         instance = this;
-        this.width = 450;
-        this.height = 300;
-        this.x = (mc.getWindow().getGuiScaledWidth() - width) / 2.0f;
-        this.y = (mc.getWindow().getGuiScaledHeight() - height) / 2.0f;
+        float screenWidth = mc.getWindow().getGuiScaledWidth();
+        float screenHeight = mc.getWindow().getGuiScaledHeight();
+        this.width = Math.min(940, screenWidth - 64);
+        this.height = Math.min(640, screenHeight - 64);
+        this.x = (screenWidth - width) / 2f;
+        this.y = (screenHeight - height) / 2f;
         this.dragging = false;
-        if (lastSelectedCategory != null) {
-            this.selectedCategory = lastSelectedCategory;
-        }
+        this.selectedCategory = lastSelectedCategory;
         this.categoryComponents = new ArrayList<>();
         this.moduleComponents = new ArrayList<>();
         this.listeningKeyBind = null;
         this.focusedInput = null;
 
-        float categoryY = y + 25;
+        float categoryY = categoryStartY();
         for (Module.category category : Module.category.values()) {
-            categoryComponents.add(new CategoryComponent(category, x + 5, categoryY, 60, 15, category == selectedCategory));
-            categoryY += 20;
+            categoryComponents.add(new CategoryComponent(category, x + 7, categoryY, 104,
+                    categoryButtonHeight(), category == selectedCategory));
+            categoryY += categorySpacing();
         }
 
         updateModuleComponents();
@@ -86,26 +92,40 @@ public class ClickGui extends Screen {
         }
 
         moduleComponents.clear();
-        float moduleY = y + 25;
+        float moduleY = y + 94;
         totalModuleHeight = 0;
 
-        for (Module module : ModuleManager.getModulesByCategory(selectedCategory)) {
-            ModuleComponent component = new ModuleComponent(module, x + 75, moduleY, width - 80, 15);
+        List<Module> modules = selectedCategory == null ? ModuleManager.modules : ModuleManager.getModulesByCategory(selectedCategory);
+        float contentX = x + 130;
+        float contentWidth = width - 145;
+        float gap = 10;
+        float cardWidth = Math.max(150, (contentWidth - gap) / 2f);
+        float[] columnY = {moduleY, moduleY};
+        for (Module module : modules) {
+            if (!searchText.isBlank() && !module.getName().toLowerCase().contains(searchText.toLowerCase())
+                    && !module.getDesc().toLowerCase().contains(searchText.toLowerCase())) continue;
+            int column = columnY[0] <= columnY[1] ? 0 : 1;
+            float moduleX = contentX + column * (cardWidth + gap);
+            moduleY = columnY[column];
+            ModuleComponent component = new ModuleComponent(module, moduleX, moduleY, cardWidth, 38);
             component.setExpanded(moduleExpandedStates.getOrDefault(module.getName(), false));
             moduleComponents.add(component);
-            totalModuleHeight += component.getTotalHeight();
+            columnY[column] += component.getTotalHeight() + 8;
         }
+        totalModuleHeight = Math.max(columnY[0], columnY[1]) - (y + 94);
 
-        float maxScroll = Math.max(0, totalModuleHeight - (height - 30));
+        float maxScroll = Math.max(0, totalModuleHeight - (height - 106));
         scrollOffset = Mth.clamp(scrollOffset, 0, maxScroll);
     }
 
     /** Recomputes the scrollable content height without rebuilding the component list. */
     private void recomputeTotalModuleHeight() {
-        totalModuleHeight = 0;
+        float[] columnHeights = {0, 0};
         for (ModuleComponent component : moduleComponents) {
-            totalModuleHeight += component.getTotalHeight();
+            int column = columnHeights[0] <= columnHeights[1] ? 0 : 1;
+            columnHeights[column] += component.getTotalHeight() + 8;
         }
+        totalModuleHeight = Math.max(columnHeights[0], columnHeights[1]);
     }
 
     public void setFocusedInput(InputComponent input) {
@@ -122,133 +142,147 @@ public class ClickGui extends Screen {
         }
     }
 
+    private float categorySpacing() {
+        int count = Module.category.values().length;
+        float available = Math.max(0, height - 120);
+        return Math.min(29, Math.max(16, available / Math.max(1, count)));
+    }
+
+    private float categoryButtonHeight() {
+        return Math.min(24, categorySpacing() - 3);
+    }
+
+    private float categoryStartY() {
+        return y + 108 - categoryScrollOffset;
+    }
+
+    private float maxCategoryScroll() {
+        float contentHeight = Module.category.values().length * categorySpacing();
+        return Math.max(0, contentHeight - Math.max(0, height - 120));
+    }
+
+    private void layoutCategories() {
+        float categoryY = categoryStartY();
+        for (CategoryComponent component : categoryComponents) {
+            component.updatePosition(x + 7, categoryY);
+            categoryY += categorySpacing();
+        }
+    }
+
+    private void layoutModuleCards() {
+        float contentX = x + 130;
+        float contentY = y + 94 - scrollOffset;
+        float contentWidth = width - 145;
+        float gap = 10;
+        float cardWidth = Math.max(150, (contentWidth - gap) / 2f);
+        float[] columnY = {contentY, contentY};
+        for (ModuleComponent component : moduleComponents) {
+            int column = columnY[0] <= columnY[1] ? 0 : 1;
+            float cardY = columnY[column];
+            float cardX = contentX + column * (cardWidth + gap);
+            component.updatePosition(cardX, cardY);
+            columnY[column] += component.getTotalHeight() + 8;
+        }
+        totalModuleHeight = Math.max(columnY[0], columnY[1]) - contentY;
+    }
+
     @Override
     public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        float scale = 1.0f;
         boolean isLight = UI.clickGuiColor.getValue() == 0;
+        int bg = isLight ? 0xFFF4F4F4 : 0xFF151515;
+        int rail = isLight ? 0xFFF8F8F8 : 0xFF191919;
+        int border = isLight ? 0xFFE2E2E2 : 0xFF303030;
+        int primary = isLight ? 0xFF17191C : 0xFFF2F2F2;
+        int muted = isLight ? 0xFF777777 : 0xFF858585;
+        context.fill(0, 0, mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight(), 0x99000000);
+        if (LiquidGlassStyle.isEnabled()) LiquidGlassStyle.drawPanel(context, x, y, width, height);
+        RenderUtils.drawRoundedRect(context, x, y, width, height, 12, bg);
+        RenderUtils.drawRoundedBorder(context, x, y, width, height, 12, border);
+        context.fill((int) (x + 1), (int) (y + 1), (int) (x + 117), (int) (y + height - 1), rail);
+        context.fill((int) (x + 118), (int) y, (int) (x + width), (int) (y + 44), rail);
+        context.fill((int) (x + 118), (int) (y + 43), (int) (x + width), (int) (y + 44), border);
+        context.fill((int) (x + 117), (int) y, (int) (x + 118), (int) (y + height), border);
+        context.text(this.font, "FROSTY", (int) (x + 138), (int) (y + 15), primary);
+        context.text(this.font, "MODULES", (int) (x + 190), (int) (y + 62), muted);
 
-        if (LiquidGlassStyle.isEnabled()) {
-            LiquidGlassStyle.drawPanel(context, x, y, width, height);
-            LiquidGlassStyle.drawHeader(context, x, y, width, 20);
-            LiquidGlassStyle.drawControl(context, x + 5, y + 25, 60, height - 30, false, false);
-            LiquidGlassStyle.drawControl(context, x + 75, y + 25, width - 80, height - 30, false, false);
-        } else {
-            context.fill((int) (x / scale), (int) (y / scale), (int) ((x + width) / scale), (int) ((y + height) / scale),
-                    isLight ? new Color(250, 250, 250).getRGB() : new Color(50, 50, 50).getRGB());
-            context.fill((int) (x / scale), (int) (y / scale), (int) ((x + width) / scale), (int) ((y + 20) / scale),
-                    isLight ? new Color(100, 100, 255).getRGB() : new Color(60, 60, 180).getRGB());
-            context.fill((int) ((x + 5) / scale), (int) ((y + 25) / scale), (int) ((x + 65) / scale), (int) ((y + height - 5) / scale),
-                    isLight ? new Color(230, 230, 230).getRGB() : new Color(70, 70, 70).getRGB());
-            context.fill((int) ((x + 75) / scale), (int) ((y + 25) / scale), (int) ((x + width - 5) / scale), (int) ((y + height - 5) / scale),
-                    isLight ? new Color(240, 240, 240).getRGB() : new Color(60, 60, 60).getRGB());
-        }
-
-        context.text(this.font, "Frosty 1.3.0", (int) ((x + width / 2) / scale), (int) ((y + 6) / scale), Color.WHITE.getRGB());
-
+        int searchX = (int) (x + width - 238);
+        boolean searchHover = mouseX >= searchX && mouseX <= x + width - 80 && mouseY >= y + 8 && mouseY <= y + 36;
+        LiquidGlassStyle.drawControl(context, searchX, y + 8, 158, 28, searchFocused, searchHover);
+        context.text(this.font, "⌕", searchX + 10, (int) (y + 17), muted);
+        String searchLabel = searchText.isEmpty() ? "Search features..." : searchText;
+        context.text(this.font, searchLabel, searchX + 28, (int) (y + 17), searchText.isEmpty() ? muted : primary);
         renderEditHudButton(context, mouseX, mouseY, isLight);
 
-        for (CategoryComponent component : categoryComponents) {
-            component.render(context, mouseX, mouseY, delta);
-        }
+        boolean allHovered = mouseX >= x + 130 && mouseX <= x + 178 && mouseY >= y + 53 && mouseY <= y + 77;
+        LiquidGlassStyle.drawControl(context, x + 130, y + 53, 48, 24, selectedCategory == null, allHovered);
+        context.text(this.font, "All", (int) (x + 145), (int) (y + 61), primary);
+        context.enableScissor((int) (x + 1), (int) (y + 100), (int) (x + 117), (int) (y + height - 8));
+        for (CategoryComponent component : categoryComponents) component.render(context, mouseX, mouseY, delta);
+        context.disableScissor();
 
-        int scissorY1 = (int) ((y + 25) / scale);
-        int scissorY2 = (int) ((y + height - 5) / scale);
-        context.enableScissor((int) (x / scale), scissorY1, (int) ((x + width) / scale), scissorY2);
-
-        float moduleY = y + 25 - scrollOffset;
-        float renderBottom = y + height - 5;
-        Map<ModuleComponent, Boolean> showDescriptions = new HashMap<>();
-
+        layoutModuleCards();
+        context.enableScissor((int) (x + 124), (int) (y + 84), (int) (x + width - 8), (int) (y + height - 8));
         for (ModuleComponent component : moduleComponents) {
-            if (moduleY < y + height - 5 && moduleY + component.getTotalHeight() > y + 25) {
-                component.updatePosition(x + 75, moduleY);
+            if (component.getY() < y + height && component.getY() + component.getTotalHeight() > y + 84) {
                 if (component.isExpanded()) {
-                    float currentY = moduleY + component.getHeight() + 5;
-                    for (xyz.revampes.Revamp.gui.component.Component settingComponent : component.getSettingComponents()) {
-                        if (settingComponent.isVisible()) {
-                            if (currentY < y + height - 5 && currentY + settingComponent.getHeight() > y + 25) {
-                                settingComponent.updatePosition(x + 80, currentY);
-                                if (!(settingComponent instanceof SelectComponent && ((SelectComponent) settingComponent).isExpanded())
-                                        && !(settingComponent instanceof ColorComponent && ((ColorComponent) settingComponent).isExpanded())) {
-                                    settingComponent.render(context, mouseX, mouseY, delta);
-                                }
-                            }
-                            currentY += settingComponent.getHeight() + 2;
+                    float settingY = component.getY() + component.getHeight() + 6;
+                    for (xyz.revampes.Revamp.gui.component.Component setting : component.getSettingComponents()) {
+                        if (!setting.isVisible()) continue;
+                        setting.updatePosition(component.getX() + 10, settingY);
+                        LiquidGlassStyle.drawControl(context, component.getX() + 8, settingY - 2,
+                                component.getWidth() - 16, setting.getHeight() + 1, false, false);
+                        if (!(setting instanceof SelectComponent && ((SelectComponent) setting).isExpanded())
+                                && !(setting instanceof MultiSelectComponent && ((MultiSelectComponent) setting).isExpanded())
+                                && !(setting instanceof ColorComponent && ((ColorComponent) setting).isExpanded())) {
+                            setting.render(context, mouseX, mouseY, delta);
                         }
+                        settingY += setting.getHeight() + 3
+                                + (setting instanceof ColorComponent color && color.isExpanded() ? color.getPickerHeight() : 0);
                     }
                 }
                 component.render(context, mouseX, mouseY, delta);
-                boolean showDescription = !component.getModule().getDesc().isEmpty() &&
-                        mouseX >= component.getX() + component.getWidth() - 25 && mouseX <= component.getX() + component.getWidth() - 5 &&
-                        mouseY >= component.getY() + 2 && mouseY <= component.getY() + component.getHeight() - 2;
-                showDescriptions.put(component, showDescription);
             }
-            moduleY += component.getTotalHeight();
         }
-
-        moduleY = y + 25 - scrollOffset;
         for (ModuleComponent component : moduleComponents) {
-            if (component.isExpanded() && moduleY < y + height - 5 && moduleY + component.getTotalHeight() > y + 25) {
-                float currentY = moduleY + component.getHeight() + 5;
-                for (xyz.revampes.Revamp.gui.component.Component settingComponent : component.getSettingComponents()) {
-                    if (settingComponent.isVisible()) {
-                        boolean expandedOverlay =
-                                (settingComponent instanceof SelectComponent && ((SelectComponent) settingComponent).isExpanded())
-                                        || (settingComponent instanceof ColorComponent && ((ColorComponent) settingComponent).isExpanded());
-
-                        if (expandedOverlay && currentY < y + height - 5 && currentY + settingComponent.getHeight() > y + 25) {
-                            settingComponent.updatePosition(x + 80, currentY);
-                            settingComponent.render(context, mouseX, mouseY, delta);
-                        }
-
-                        currentY += settingComponent.getHeight() + 2;
-                    }
+            if (!component.isExpanded()) continue;
+            float settingY = component.getY() + component.getHeight() + 6;
+            for (xyz.revampes.Revamp.gui.component.Component setting : component.getSettingComponents()) {
+                if (!setting.isVisible()) continue;
+                if ((setting instanceof SelectComponent && ((SelectComponent) setting).isExpanded())
+                        || (setting instanceof MultiSelectComponent && ((MultiSelectComponent) setting).isExpanded())
+                        || (setting instanceof ColorComponent && ((ColorComponent) setting).isExpanded())) {
+                    setting.updatePosition(component.getX() + 10, settingY);
+                    setting.render(context, mouseX, mouseY, delta);
                 }
+                settingY += setting.getHeight() + 3
+                        + (setting instanceof ColorComponent color && color.isExpanded() ? color.getPickerHeight() : 0);
             }
-            moduleY += component.getTotalHeight();
         }
-
         context.disableScissor();
-
-        moduleY = y + 25 - scrollOffset;
-        for (ModuleComponent component : moduleComponents) {
-            if (moduleY < y + height - 5 && moduleY + component.getTotalHeight() > y + 25 && showDescriptions.getOrDefault(component, false)) {
-                int descWidth = 200;
-                int descX = (int) (component.getX() + component.getWidth() / 2);
-                int descY = (int) (component.getY() + component.getHeight() + 5);
-
-                List<FormattedCharSequence> wrappedText = this.font.split(Component.literal(component.getModule().getDesc()), descWidth - 10);
-                int descHeight = wrappedText.size() * 10 + 10;
-
-                if (LiquidGlassStyle.isEnabled()) {
-                    // Near-opaque elevated panel so the tooltip reads cleanly.
-                    LiquidGlassStyle.drawGlass(context, descX, descY, descWidth, descHeight, 7,
-                            isLight ? 0xEEF7FAFF : 0xE6181D23);
-                } else {
-                    context.fill(descX, descY, descX + descWidth, descY + descHeight,
-                            isLight ? new Color(55, 62, 72).getRGB() : new Color(28, 33, 40).getRGB());
-                }
-
-                for (int i = 0; i < wrappedText.size(); i++) {
-                    context.text(this.font, wrappedText.get(i), descX + 5, descY + 5 + (i * 10), Color.WHITE.getRGB());
-                }
-            }
-            moduleY += component.getTotalHeight();
-        }
+        RenderUtils.drawRoundedBorder(context, x, y, width, height, 12, border);
     }
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        if (mouseX >= x + 75 && mouseX <= x + width - 5 &&
-                mouseY >= y + 25 && mouseY <= y + height - 5) {
+        if (mouseX >= x && mouseX <= x + 118 && mouseY >= y + 84 && mouseY <= y + height) {
+            float maxCategoryScroll = maxCategoryScroll();
+            if (maxCategoryScroll > 0) {
+                categoryScrollOffset = Mth.clamp(categoryScrollOffset - (float) verticalAmount * 18,
+                        0, maxCategoryScroll);
+                layoutCategories();
+            }
+            return true;
+        }
+        if (mouseX >= x + 120 && mouseX <= x + width && mouseY >= y + 44 && mouseY <= y + height) {
 
             recomputeTotalModuleHeight();
 
             float scrollSpeed = 15f;
             scrollOffset -= verticalAmount * scrollSpeed;
 
-            float maxScroll = Math.max(0, totalModuleHeight - (height - 30));
+            float maxScroll = Math.max(0, totalModuleHeight - (height - 106));
             scrollOffset = Mth.clamp(scrollOffset, 0, maxScroll);
+            layoutModuleCards();
 
             return true;
         }
@@ -260,6 +294,79 @@ public class ClickGui extends Screen {
         double mouseX = click.x();
         double mouseY = click.y();
         int button = click.button();
+
+        int searchX = (int) (x + width - 238);
+        if (isEditHudButtonHovered(mouseX, mouseY) && button == 0) {
+            clearFocusedInput();
+            mc.gui.setScreen(new HudEditorScreen());
+            return true;
+        }
+        if (mouseX >= searchX && mouseX <= x + width - 80 && mouseY >= y + 8 && mouseY <= y + 36 && button == 0) {
+            searchFocused = true;
+            clearFocusedInput();
+            return true;
+        }
+        searchFocused = false;
+        if (button == 0 && mouseX >= x && mouseX <= x + width
+                && mouseY >= y && mouseY <= y + 44) {
+            dragging = true;
+            dragX = (float) mouseX - x;
+            dragY = (float) mouseY - y;
+            clearFocusedInput();
+            return true;
+        }
+        if (mouseX >= x + 130 && mouseX <= x + 178 && mouseY >= y + 53 && mouseY <= y + 77 && button == 0) {
+            selectedCategory = null;
+            lastSelectedCategory = null;
+            for (CategoryComponent category : categoryComponents) category.setSelected(false);
+            scrollOffset = 0;
+            updateModuleComponents();
+            clearFocusedInput();
+            return true;
+        }
+        for (CategoryComponent category : categoryComponents) {
+            if (mouseY >= y + 100 && mouseY <= y + height - 8
+                    && category.isHovered(mouseX, mouseY) && button == 0) {
+                for (CategoryComponent item : categoryComponents) item.setSelected(false);
+                category.setSelected(true);
+                selectedCategory = category.getCategory();
+                lastSelectedCategory = selectedCategory;
+                scrollOffset = 0;
+                updateModuleComponents();
+                clearFocusedInput();
+                return true;
+            }
+        }
+        layoutModuleCards();
+        for (ModuleComponent module : moduleComponents) {
+            if (module.isExpanded()) {
+                for (xyz.revampes.Revamp.gui.component.Component setting : module.getSettingComponents()) {
+                    if (!setting.isVisible()) continue;
+                    float extra = setting instanceof SelectComponent && ((SelectComponent) setting).isExpanded()
+                            ? ((SelectComponent) setting).getOptionsLength() * setting.getHeight()
+                            : setting instanceof MultiSelectComponent && ((MultiSelectComponent) setting).isExpanded()
+                            ? ((MultiSelectComponent) setting).getOptionsLength() * setting.getHeight()
+                            : setting instanceof ColorComponent && ((ColorComponent) setting).isExpanded()
+                            ? ((ColorComponent) setting).getPickerHeight() : 0;
+                    if (mouseX >= setting.getX() && mouseX <= setting.getX() + setting.getWidth()
+                            && mouseY >= setting.getY() && mouseY <= setting.getY() + setting.getHeight() + extra) {
+                        setting.mouseClicked(mouseX, mouseY, button);
+                        recomputeTotalModuleHeight();
+                        layoutModuleCards();
+                        return true;
+                    }
+                }
+            }
+            if (mouseX >= module.getX() && mouseX <= module.getX() + module.getWidth()
+                    && mouseY >= module.getY() && mouseY <= module.getY() + module.getHeight()) {
+                module.mouseClicked(mouseX, mouseY, button);
+                recomputeTotalModuleHeight();
+                layoutModuleCards();
+                clearFocusedInput();
+                return true;
+            }
+        }
+        /* Legacy fallthrough is retained for uncommon input widgets and key binding capture. */
         float scale = 1.0f;
         mouseX *= scale;
         mouseY *= scale;
@@ -267,14 +374,6 @@ public class ClickGui extends Screen {
         if (isEditHudButtonHovered(mouseX, mouseY) && button == 0) {
             clearFocusedInput();
             mc.gui.setScreen(new HudEditorScreen());
-            return true;
-        }
-
-        if (mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + 20) {
-            dragging = true;
-            dragX = (float) mouseX - x;
-            dragY = (float) mouseY - y;
-            clearFocusedInput();
             return true;
         }
 
@@ -429,14 +528,9 @@ public class ClickGui extends Screen {
         int button = click.button();
         float scale = 1.0f;
         if (dragging) {
-            x = (float) mouseX - dragX;
-            y = (float) mouseY - dragY;
-
-            float categoryY = y + 25;
-            for (CategoryComponent component : categoryComponents) {
-                component.updatePosition(x + 5, categoryY);
-                categoryY += 20;
-            }
+            x = Mth.clamp((float) mouseX - dragX, 0, mc.getWindow().getGuiScaledWidth() - width);
+            y = Mth.clamp((float) mouseY - dragY, 0, mc.getWindow().getGuiScaledHeight() - height);
+            layoutCategories();
 
             updateModuleComponents();
             return true;
@@ -457,6 +551,23 @@ public class ClickGui extends Screen {
         int keyCode = input.key();
         int scanCode = input.scancode();
         int modifiers = input.modifiers();
+        if (searchFocused) {
+            if (keyCode == 256) {
+                searchFocused = false;
+                return true;
+            }
+            if (keyCode == 259 && !searchText.isEmpty()) {
+                searchText = searchText.substring(0, searchText.length() - 1);
+                scrollOffset = 0;
+                updateModuleComponents();
+                return true;
+            }
+            if (keyCode == 257 || keyCode == 335) {
+                searchFocused = false;
+                return true;
+            }
+            return true;
+        }
         if (listeningKeyBind != null) {
             listeningKeyBind.keyPressed(keyCode, scanCode, modifiers);
             listeningKeyBind = null;
@@ -491,6 +602,12 @@ public class ClickGui extends Screen {
     @Override
     public boolean charTyped(CharacterEvent input) {
         char chr = Character.toChars(input.codepoint())[0];
+        if (searchFocused && !Character.isISOControl(chr)) {
+            searchText += chr;
+            scrollOffset = 0;
+            updateModuleComponents();
+            return true;
+        }
         for (ModuleComponent moduleComponent : moduleComponents) {
             for (xyz.revampes.Revamp.gui.component.Component component : moduleComponent.getSettingComponents()) {
                 if (component instanceof InputComponent && ((InputComponent) component).isFocused()) {

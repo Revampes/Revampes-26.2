@@ -5,12 +5,15 @@ import xyz.revampes.Revamp.gui.LiquidGlassStyle;
 import xyz.revampes.Revamp.gui.component.Component;
 import xyz.revampes.Revamp.modules.impl.client.UI;
 import xyz.revampes.Revamp.settings.impl.MultiSelectSetting;
+import xyz.revampes.Revamp.utility.RenderUtils;
 
 import java.awt.Color;
 
 import static xyz.revampes.Revamp.Frosty.mc;
 
 public class MultiSelectComponent extends Component {
+    private static final float BOX_WIDTH = 88;
+    private static final float RIGHT_INSET = 8;
 
     private final MultiSelectSetting setting;
     private boolean expanded;
@@ -25,26 +28,26 @@ public class MultiSelectComponent extends Component {
         if (!isVisible()) return;
 
         boolean isLight = UI.clickGuiColor.getValue() == 0;
-        isHovered = mouseX >= x + width - 100 && mouseX <= x + width - 10 && mouseY >= y && mouseY <= y + height;
+        float boxX = x + width - BOX_WIDTH - RIGHT_INSET;
+        isHovered = mouseX >= boxX && mouseX <= boxX + BOX_WIDTH && mouseY >= y && mouseY <= y + height;
 
         int textColor = LiquidGlassStyle.isEnabled() ? LiquidGlassStyle.textColor()
                 : isLight ? Color.BLACK.getRGB() : Color.WHITE.getRGB();
 
         context.text(mc.font, setting.getName(), (int) (x + 2), (int) (y + height / 2 - 4), textColor, false);
 
-        if (LiquidGlassStyle.isEnabled()) {
-            LiquidGlassStyle.drawControl(context, x + width - 100, y, 90, height, expanded, isHovered);
-        } else {
-            context.fill((int) (x + width - 100), (int) y, (int) (x + width - 10), (int) (y + height),
-                    isHovered ? new Color(200, 200, 200).getRGB() : new Color(180, 180, 180).getRGB());
-        }
+        float boxHeight = Math.min(height - 2, 24);
+        float boxY = y + (height - boxHeight) / 2;
+        RenderUtils.drawRoundedRect(context, boxX, boxY, BOX_WIDTH, boxHeight, 7,
+                isHovered ? (isLight ? 0xFFE4E6E8 : 0xFF383838) : (isLight ? 0xFFF1F1F1 : 0xFF2A2A2A));
+        RenderUtils.drawRoundedBorder(context, boxX, boxY, BOX_WIDTH, boxHeight, 7, isLight ? 0xFFDDDDDD : 0xFF414141);
 
         String summary = setting.getSummary();
-        context.text(mc.font, net.minecraft.network.chat.Component.literal(summary), (int) (x + width - 95), (int) (y + height / 2 - 4),
+        context.text(mc.font, net.minecraft.network.chat.Component.literal(summary), (int) (boxX + 7), (int) (y + height / 2 - 4),
                 LiquidGlassStyle.isEnabled() ? LiquidGlassStyle.textColor() : isLight ? Color.BLACK.getRGB() : Color.WHITE.getRGB(),
                 false);
 
-        context.text(mc.font, net.minecraft.network.chat.Component.literal(expanded ? "\u25B2" : "\u25BC"), (int) (x + width - 20),
+        context.text(mc.font, net.minecraft.network.chat.Component.literal(expanded ? "\u25B2" : "\u25BC"), (int) (boxX + BOX_WIDTH - 12),
                 (int) (y + height / 2 - 4), isLight ? Color.BLACK.getRGB() : Color.WHITE.getRGB(), false);
 
         if (!expanded) return;
@@ -53,28 +56,30 @@ public class MultiSelectComponent extends Component {
         int listHeight = options.length * (int) height;
 
         if (LiquidGlassStyle.isEnabled()) {
-            LiquidGlassStyle.drawGlass(context, x + width - 100, y + height, 90, listHeight, 5,
-                    isLight ? 0xD8EAF2FF : 0xD624334D);
+            LiquidGlassStyle.drawGlass(context, boxX, y + height, BOX_WIDTH, listHeight, 5,
+                    isLight ? 0xFFF7F7F7 : 0xFF252525);
         } else {
-            context.fill((int) (x + width - 100), (int) (y + height),
-                    (int) (x + width - 10), (int) (y + height + listHeight), 0xFF000000);
+            context.fill((int) boxX, (int) (y + height),
+                    (int) (boxX + BOX_WIDTH), (int) (y + height + listHeight), 0xFF000000);
         }
 
         for (int i = 0; i < options.length; i++) {
             int optionY = (int) (y + height * (i + 1));
-            boolean optionHovered = mouseX >= x + width - 100 && mouseX <= x + width - 10
+            boolean optionHovered = mouseX >= boxX && mouseX <= boxX + BOX_WIDTH
                     && mouseY >= optionY && mouseY < optionY + height;
 
             if (LiquidGlassStyle.isEnabled()) {
-                LiquidGlassStyle.drawControl(context, x + width - 98, optionY + 1, 86, height - 2,
+                LiquidGlassStyle.drawControl(context, boxX + 2, optionY + 1, BOX_WIDTH - 4, height - 2,
                         setting.isSelected(i), optionHovered);
             } else {
-                int color = setting.isSelected(i) ? 0xFF3355AA : optionHovered ? 0xFF4444AA : 0xFF333333;
-                context.fill((int) (x + width - 100), optionY, (int) (x + width - 10), optionY + (int) height, color);
+                int color = setting.isSelected(i) ? (isLight ? 0xFFE1E4E6 : 0xFF353535)
+                        : optionHovered ? (isLight ? 0xFFE9E9E9 : 0xFF383838)
+                        : (isLight ? 0xFFF5F5F5 : 0xFF292929);
+                context.fill((int) boxX, optionY, (int) (boxX + BOX_WIDTH), optionY + (int) height, color);
             }
 
             String label = (setting.isSelected(i) ? "\u2714 " : "  ") + options[i];
-            context.text(mc.font, net.minecraft.network.chat.Component.literal(label), (int) (x + width - 95),
+            context.text(mc.font, net.minecraft.network.chat.Component.literal(label), (int) (boxX + 7),
                     optionY + (int) (height / 2 - 4),
                     LiquidGlassStyle.isEnabled() ? LiquidGlassStyle.textColor() : 0xFFFFFFFF, false);
         }
@@ -89,7 +94,8 @@ public class MultiSelectComponent extends Component {
     public void mouseClicked(double mouseX, double mouseY, int button) {
         if (!isVisible() || button != 0) return;
 
-        if (mouseX >= x + width - 100 && mouseX <= x + width - 10 && mouseY >= y && mouseY <= y + height) {
+        float boxX = x + width - BOX_WIDTH - RIGHT_INSET;
+        if (mouseX >= boxX && mouseX <= boxX + BOX_WIDTH && mouseY >= y && mouseY <= y + height) {
             expanded = !expanded;
             return;
         }
@@ -99,7 +105,7 @@ public class MultiSelectComponent extends Component {
         String[] options = setting.getOptions();
         for (int i = 0; i < options.length; i++) {
             int optionY = (int) (y + height * (i + 1));
-            if (mouseX >= x + width - 100 && mouseX <= x + width - 10
+            if (mouseX >= boxX && mouseX <= boxX + BOX_WIDTH
                     && mouseY >= optionY && mouseY < optionY + height) {
                 setting.toggle(i);
                 return;
@@ -111,4 +117,8 @@ public class MultiSelectComponent extends Component {
     public boolean isVisible() {
         return setting.isVisible();
     }
+
+    public boolean isExpanded() { return expanded; }
+
+    public int getOptionsLength() { return setting.getOptions().length; }
 }

@@ -32,9 +32,9 @@ public class SliderComponent extends Component {
         boolean isLight = UI.clickGuiColor.getValue() == 0;
         isHovered = isHovered(mouseX, mouseY);
 
-        int sliderY = (int) (y + height - 5);
-        float sliderStartX = x + width / 3;
-        float sliderEndX = x + width - 5;
+        int sliderY = (int) (y + height - 6);
+        float sliderStartX = x + width * 0.46f;
+        float sliderEndX = x + width - 20;
         float sliderWidth = sliderEndX - sliderStartX;
         if (LiquidGlassStyle.isEnabled()) {
             RenderUtils.drawRoundedRect(context, sliderStartX, sliderY, sliderWidth, 3, 2,
@@ -78,7 +78,7 @@ public class SliderComponent extends Component {
         double displayValue = displayValue(setting.getInput());
         String displayText = setting.getTransName() + ": " + (setting.isRange() ?
                 String.format("%.2f-%.2f", displayMin, displayMax) : String.format("%.2f", displayValue)) + setting.getSuffix();
-        context.text(mc.font, net.minecraft.network.chat.Component.literal(displayText), (int) (x + 2), (int) (y + height / 2 - 4), LiquidGlassStyle.isEnabled() ? LiquidGlassStyle.textColor() : isLight ? Color.BLACK.getRGB() : Color.WHITE.getRGB(), false);
+        context.text(mc.font, net.minecraft.network.chat.Component.literal(displayText), (int) (x + 4), (int) (y + 3), LiquidGlassStyle.textColor(), false);
     }
 
     private void drawSliderRange(GuiGraphicsExtractor context, double start, double end, int sliderY) {
@@ -111,12 +111,12 @@ public class SliderComponent extends Component {
     public void mouseClicked(double mouseX, double mouseY, int button) {
         if (!isVisible() || button != 0) return;
 
-        int sliderY = (int) (y + height - 5);
-        float sliderStartX = x + width / 3;
-        float sliderEndX = x + width - 5;
+        int sliderY = (int) (y + height - 6);
+        float sliderStartX = x + width * 0.46f;
+        float sliderEndX = x + width - 20;
         float sliderWidth = sliderEndX - sliderStartX;
 
-        if (LiquidGlassStyle.isEnabled() && mouseX >= sliderStartX && mouseX <= sliderEndX
+        if (mouseX >= sliderStartX && mouseX <= sliderEndX
                 && mouseY >= sliderY - 3 && mouseY <= sliderY + 6) {
             if (setting.isRange()) {
                 double minPos = ((setting.getInputMin() - setting.getMin())
@@ -187,8 +187,8 @@ public class SliderComponent extends Component {
     }
 
     private void updateDraggedValue(double mouseX) {
-        float sliderStartX = x + width / 3;
-        float sliderEndX = x + width - 5;
+        float sliderStartX = x + width * 0.46f;
+        float sliderEndX = x + width - 20;
         float sliderWidth = sliderEndX - sliderStartX;
         double value = (mouseX - sliderStartX) / sliderWidth
                 * (setting.getMax() - setting.getMin()) + setting.getMin();

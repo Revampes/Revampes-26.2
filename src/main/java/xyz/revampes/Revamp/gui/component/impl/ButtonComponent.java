@@ -5,6 +5,7 @@ import xyz.revampes.Revamp.gui.LiquidGlassStyle;
 import xyz.revampes.Revamp.gui.component.Component;
 import xyz.revampes.Revamp.modules.ModuleManager;
 import xyz.revampes.Revamp.settings.impl.ButtonSetting;
+import xyz.revampes.Revamp.utility.RenderUtils;
 
 import java.awt.*;
 
@@ -20,7 +21,9 @@ public class ButtonComponent extends Component {
 
     @Override
     public boolean isHovered(double mouseX, double mouseY) {
-        return mouseX >= x + width - 60 && mouseX <= x + width - 10 && mouseY >= y && mouseY <= y + height;
+        float switchX = x + width - 36;
+        float switchY = y + (height - 16) / 2f;
+        return mouseX >= switchX && mouseX <= switchX + 28 && mouseY >= switchY && mouseY <= switchY + 16;
     }
 
     @Override
@@ -29,25 +32,17 @@ public class ButtonComponent extends Component {
             return;
         }
         boolean isLight = ModuleManager.ui.clickGuiColor.getValue() == 0;
-        int toggleX = (int) (x + width - 60);
-        int toggleWidth = 50;
-        int toggleColor = setting.isToggled() ? 0xFF00AA00 : 0xFFAA0000;
-        isHovered = mouseX >= x + width - 60 && mouseX <= x + width - 10 && mouseY >= y && mouseY <= y + height;
-
-        context.text(mc.font, setting.getTransName(), (int) (x + 2), (int) (y + height / 2 - 4), LiquidGlassStyle.isEnabled() ? LiquidGlassStyle.textColor() : isLight ? 0xFF000000 : 0xFFFFFFFF, false);
-
-        if (LiquidGlassStyle.isEnabled()) {
-            LiquidGlassStyle.drawControl(context, toggleX, y, toggleWidth, height,
-                    setting.isToggled(), isHovered);
-        } else {
-            context.fill(toggleX, (int) y, toggleX + toggleWidth, (int) (y + height), isLight ? 0xFF000000 : 0xFFFFFFFF);
-            context.fill(toggleX + 1, (int) y + 1, toggleX + toggleWidth - 1, (int) (y + height - 1), toggleColor);
-        }
-
-        String toggleText = setting.isToggled() ? "ON" : "OFF";
-        int textWidth = mc.font.width(toggleText);
-        context.text(mc.font, toggleText,
-                toggleX + (toggleWidth - textWidth) / 2, (int) (y + height / 2 - 4), 0xFFFFFFFF, false);
+        isHovered = isHovered(mouseX, mouseY);
+        context.text(mc.font, setting.getTransName(), (int) (x + 4), (int) (y + height / 2 - 4),
+                LiquidGlassStyle.textColor(), false);
+        float switchX = x + width - 36;
+        float switchY = y + (height - 16) / 2f;
+        RenderUtils.drawRoundedRect(context, switchX, switchY, 28, 16, 8,
+                setting.isToggled() ? (isLight ? 0xFF8A939A : 0xFFB4B4B4)
+                        : (isLight ? 0xFFDADADA : 0xFF3A3A3A));
+        RenderUtils.drawRoundedRect(context, setting.isToggled() ? switchX + 14 : switchX + 2,
+                switchY + 2, 12, 12, 6,
+                setting.isToggled() ? 0xFFFFFFFF : (isLight ? 0xFFFFFFFF : 0xFF858585));
     }
 
     @Override
@@ -61,10 +56,10 @@ public class ButtonComponent extends Component {
             return;
         }
 
-        if (isHovered(mouseX, mouseY)) {
+        if (mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height) {
             if (setting.isMethodButton) {
                 setting.runMethod();
-            } else {
+            } else if (isHovered(mouseX, mouseY)) {
                 setting.toggle();
             }
         }

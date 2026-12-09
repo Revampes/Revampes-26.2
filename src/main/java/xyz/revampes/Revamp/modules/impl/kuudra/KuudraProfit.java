@@ -9,6 +9,7 @@ import xyz.revampes.Revamp.hud.impl.ChestValueWidget;
 import xyz.revampes.Revamp.hud.impl.KuudraProfitTrackerWidget;
 import xyz.revampes.Revamp.modules.Module;
 import xyz.revampes.Revamp.settings.impl.ButtonSetting;
+import xyz.revampes.Revamp.settings.impl.ActionButtonSetting;
 import xyz.revampes.Revamp.settings.impl.SelectSetting;
 import xyz.revampes.Revamp.settings.impl.SliderSetting;
 import xyz.revampes.Revamp.utility.kuudra.KuudraState;
@@ -42,8 +43,8 @@ public class KuudraProfit extends Module {
     private final SelectSetting faction = new SelectSetting("Faction", 0, new String[]{"Mage", "Barbarian"});
     private final SliderSetting petBonus = new SliderSetting("Kuudra Pet Bonus", 20, 0, 100, 1);
     private final SliderSetting attributeBonus = new SliderSetting("Attribute Bonus", 0, 0, 100, 1);
-    private final ButtonSetting resetSession = new ButtonSetting("Reset Session", this::resetSession);
-    private final ButtonSetting resetLifetime = new ButtonSetting("Reset Lifetime", this::resetLifetime);
+    private final ActionButtonSetting resetSession = new ActionButtonSetting("Reset Session", this::resetSession);
+    private final ActionButtonSetting resetLifetime = new ActionButtonSetting("Reset Lifetime", this::resetLifetime);
 
     private int tickCounter = 0;
 

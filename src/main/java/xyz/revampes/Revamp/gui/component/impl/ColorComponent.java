@@ -16,6 +16,8 @@ import static xyz.revampes.Revamp.Frosty.mc;
  * alpha bar. Collapsed it shows a swatch, clicking the swatch opens the picker.
  */
 public class ColorComponent extends Component {
+    private static final float SWATCH_WIDTH = 88;
+    private static final float SWATCH_INSET = 8;
 
     private static final int SQUARE_HEIGHT = 48;
     private static final int BAR_HEIGHT = 8;
@@ -60,12 +62,12 @@ public class ColorComponent extends Component {
         int textColor = LiquidGlassStyle.isEnabled() ? LiquidGlassStyle.textColor()
                 : isLight ? Color.BLACK.getRGB() : Color.WHITE.getRGB();
 
-        isHovered = mouseX >= x + width - 100 && mouseX <= x + width - 10 && mouseY >= y && mouseY <= y + height;
+        float swatchX = x + width - SWATCH_WIDTH - SWATCH_INSET;
+        isHovered = mouseX >= swatchX && mouseX <= swatchX + SWATCH_WIDTH && mouseY >= y && mouseY <= y + height;
 
         context.text(mc.font, setting.getTransName(), (int) (x + 2), (int) (y + height / 2 - 4), textColor, false);
 
-        float swatchX = x + width - 100;
-        float swatchWidth = 90;
+        float swatchWidth = SWATCH_WIDTH;
 
         if (LiquidGlassStyle.isEnabled()) {
             LiquidGlassStyle.drawControl(context, swatchX, y, swatchWidth, height, setting.isExpanded(), isHovered);
@@ -196,8 +198,8 @@ public class ColorComponent extends Component {
         clickConsumed = false;
         if (button != 0) return;
 
-        float swatchX = x + width - 100;
-        if (mouseX >= swatchX && mouseX <= x + width - 10 && mouseY >= y && mouseY <= y + height) {
+        float swatchX = x + width - SWATCH_WIDTH - SWATCH_INSET;
+        if (mouseX >= swatchX && mouseX <= swatchX + SWATCH_WIDTH && mouseY >= y && mouseY <= y + height) {
             setting.setExpanded(!setting.isExpanded());
             clickConsumed = true;
             return;

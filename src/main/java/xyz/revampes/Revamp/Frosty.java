@@ -24,6 +24,7 @@ import xyz.revampes.Revamp.modules.Module;
 import xyz.revampes.Revamp.modules.ModuleManager;
 import xyz.revampes.Revamp.utility.*;
 import xyz.revampes.Revamp.utility.kuudra.KuudraListener;
+import xyz.revampes.Revamp.utility.skyblock.PartyUtils;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -77,6 +78,7 @@ public class Frosty implements ModInitializer {
 		moduleManager.register();
 		commandManager.register();
 		EVENT_BUS.registerLambdaFactory("xyz.revampes.Revamp", (lookupInMethod, klass) -> (MethodHandles.Lookup) lookupInMethod.invoke(null, klass, MethodHandles.lookup()));
+		PartyUtils.init();
 		EVENT_BUS.subscribe(this);
 		EVENT_BUS.subscribe(new Rotations());
 		EVENT_BUS.subscribe(new KuudraListener());

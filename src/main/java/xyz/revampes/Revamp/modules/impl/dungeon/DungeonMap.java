@@ -11,6 +11,7 @@ import xyz.revampes.Revamp.hud.impl.DungeonMapWidget;
 import xyz.revampes.Revamp.modules.Module;
 import xyz.revampes.Revamp.settings.Setting;
 import xyz.revampes.Revamp.settings.impl.ButtonSetting;
+import xyz.revampes.Revamp.settings.impl.ActionButtonSetting;
 import xyz.revampes.Revamp.settings.impl.ColorSetting;
 import xyz.revampes.Revamp.settings.impl.SelectSetting;
 import xyz.revampes.Revamp.settings.impl.SliderSetting;
@@ -129,20 +130,20 @@ public class DungeonMap extends Module {
             add(new ColorSetting("Blood Door Color", new Color(255, 0, 0)), COLORS);
     public final ButtonSetting normalDoorDynamic = add(new ButtonSetting("Normal Door Dynamic Color", true), COLORS);
 
-    private final ButtonSetting defaultStyle = add(
-            new ButtonSetting("Default Style", this::applyDefaultStyle), PRESETS);
-    private final ButtonSetting docStyle = add(new ButtonSetting("Doc Style", this::applyDocStyle), PRESETS);
-    private final ButtonSetting legStyle = add(new ButtonSetting("Leg Style", this::applyLegStyle), PRESETS);
-    private final ButtonSetting hypixelColors =
-            add(new ButtonSetting("Hypixel Colors", this::applyHypixelColors), PRESETS);
-    private final ButtonSetting legalMapColors =
-            add(new ButtonSetting("LegalMap Colors", this::applyLegalMapColors), PRESETS);
-    private final ButtonSetting betterMapColors =
-            add(new ButtonSetting("BetterMap Colors", this::applyBetterMapColors), PRESETS);
-    private final ButtonSetting catlasColors =
-            add(new ButtonSetting("Catlas Colors", this::applyCatlasColors), PRESETS);
-    private final ButtonSetting importStyle = add(new ButtonSetting("Import Style", this::importStyle), PRESETS);
-    private final ButtonSetting exportStyle = add(new ButtonSetting("Export Style", this::exportStyle), PRESETS);
+    private final ActionButtonSetting defaultStyle = add(
+            new ActionButtonSetting("Default Style", this::applyDefaultStyle), PRESETS);
+    private final ActionButtonSetting docStyle = add(new ActionButtonSetting("Doc Style", this::applyDocStyle), PRESETS);
+    private final ActionButtonSetting legStyle = add(new ActionButtonSetting("Leg Style", this::applyLegStyle), PRESETS);
+    private final ActionButtonSetting hypixelColors =
+            add(new ActionButtonSetting("Hypixel Colors", this::applyHypixelColors), PRESETS);
+    private final ActionButtonSetting legalMapColors =
+            add(new ActionButtonSetting("LegalMap Colors", this::applyLegalMapColors), PRESETS);
+    private final ActionButtonSetting betterMapColors =
+            add(new ActionButtonSetting("BetterMap Colors", this::applyBetterMapColors), PRESETS);
+    private final ActionButtonSetting catlasColors =
+            add(new ActionButtonSetting("Catlas Colors", this::applyCatlasColors), PRESETS);
+    private final ActionButtonSetting importStyle = add(new ActionButtonSetting("Import Style", this::importStyle), PRESETS);
+    private final ActionButtonSetting exportStyle = add(new ActionButtonSetting("Export Style", this::exportStyle), PRESETS);
 
     public DungeonMap() {
         super("DungeonMap", category.Dungeon);

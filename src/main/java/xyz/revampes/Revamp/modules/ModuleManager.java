@@ -59,7 +59,6 @@ import xyz.revampes.Revamp.modules.impl.mining.NoBreakReset;
 import xyz.revampes.Revamp.modules.impl.mining.SandNuker;
 import xyz.revampes.Revamp.modules.impl.mining.commission.CommissionMacro;
 import xyz.revampes.Revamp.modules.impl.movement.Eagle;
-import xyz.revampes.Revamp.modules.impl.movement.Fly;
 import xyz.revampes.Revamp.modules.impl.movement.GuiMove;
 import xyz.revampes.Revamp.modules.impl.movement.Sprint;
 import xyz.revampes.Revamp.modules.impl.other.AntiBot;
@@ -69,6 +68,7 @@ import xyz.revampes.Revamp.modules.impl.other.AutoHarp;
 import xyz.revampes.Revamp.modules.impl.other.AutoReconnect;
 import xyz.revampes.Revamp.modules.impl.other.AutoSell;
 import xyz.revampes.Revamp.modules.impl.other.Blink;
+import xyz.revampes.Revamp.modules.impl.other.ChatCommands;
 import xyz.revampes.Revamp.modules.impl.other.CarnivalHelper;
 import xyz.revampes.Revamp.modules.impl.other.DojoHelper;
 import xyz.revampes.Revamp.modules.impl.other.FastPlace;
@@ -97,7 +97,6 @@ import xyz.revampes.Revamp.modules.impl.render.ScrollableTooltips;
 import xyz.revampes.Revamp.modules.impl.render.StarredMobESP;
 import xyz.revampes.Revamp.modules.impl.render.TPS;
 import xyz.revampes.Revamp.modules.impl.render.blockanimation.BlockAnimation;
-import xyz.revampes.Revamp.modules.impl.dungeon.AutoCroesus;
 import xyz.revampes.Revamp.settings.Setting;
 
 public class ModuleManager {
@@ -111,6 +110,7 @@ public class ModuleManager {
     public static Velocity velocity;
 //    public static BlockOverlay blockOverlay;
     public static AutoReconnect autoReconnect;
+    public static ChatCommands chatCommands;
 //    public static Scheduler scheduler;
 //    public static CHLobbySwitcher chLobbySwitcher;
     public static Sprint sprint;
@@ -164,7 +164,6 @@ public class ModuleManager {
     public static PestESP pestESP;
     public static PestCleaner pestCleaner;
     public static Spammer spammer;
-    public static Fly fly;
     public static Derp derp;
     public static ChatCopier chatCopier;
     public static Eagle eagle;
@@ -209,13 +208,13 @@ public class ModuleManager {
     public static KuudraPhaseAlert kuudraPhaseAlert;
     public static KuudraProfit kuudraProfit;
     public static DarkMode darkMode;
-    public static AutoCroesus autoCroesus;
 
     public void register() {
         this.addModule(tps = new TPS());
         this.addModule(guiMove = new GuiMove());
         this.addModule(ui = new UI());
         this.addModule(autoReconnect = new AutoReconnect());
+        this.addModule(chatCommands = new ChatCommands());
 //        this.addModule(scheduler = new Scheduler());
 //        this.addModule(chLobbySwitcher = new CHLobbySwitcher());
         this.addModule(hud = new HUD());
@@ -271,7 +270,6 @@ public class ModuleManager {
         this.addModule(pestCleaner = new PestCleaner());
         this.addModule(pestESP = new PestESP());
         this.addModule(spammer = new Spammer());
-        this.addModule(fly = new Fly());
         this.addModule(derp = new Derp());
         this.addModule(chatCopier = new ChatCopier());
         this.addModule(eagle = new Eagle());
@@ -313,7 +311,6 @@ public class ModuleManager {
         this.addModule(kuudraProfit = new KuudraProfit());
         this.addModule(commissionMacro = new CommissionMacro());
         this.addModule(darkMode = new DarkMode());
-        this.addModule(autoCroesus = new AutoCroesus());
         modules.sort(Comparator.comparing(Module::getName));
     }
 
@@ -407,6 +404,6 @@ public class ModuleManager {
     }
 
     public static boolean isDangerousModule(Module m) {
-        return m instanceof Velocity || m instanceof Fly || m instanceof AutoCroesus;
+        return m instanceof Velocity;
     }
 }

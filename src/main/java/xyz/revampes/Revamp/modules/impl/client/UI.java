@@ -20,7 +20,7 @@ public class UI extends Module {
         super("ClickGui","用户界面", category.Client, InputConstants.KEY_RSHIFT);
 
         this.registerSetting(lang = new SelectSetting("Language", "语言", 0, langs, langs));
-        this.registerSetting(clickGuiColor = new SelectSetting("Background Color", "背景颜色", 0, clickGuiColors, CNclickGuiColors));
+        this.registerSetting(clickGuiColor = new SelectSetting("Background Color", "背景颜色", 1, clickGuiColors, CNclickGuiColors));
         this.registerSetting(liquidGlass = new ButtonSetting("Liquid Glass", "液态玻璃", true));
     }
 
