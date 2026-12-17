@@ -14,8 +14,8 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class ConfigManager {
-    private static final Path CONFIG_DIR = Minecraft.getInstance().gameDirectory.toPath().resolve("config/Frosty/");
-    private static final Path CAPE_DIR = Minecraft.getInstance().gameDirectory.toPath().resolve("config/Frosty/cape");
+    private static final Path CONFIG_DIR = Minecraft.getInstance().gameDirectory.toPath().resolve("config/Revampes/");
+    private static final Path CAPE_DIR = Minecraft.getInstance().gameDirectory.toPath().resolve("config/Revampes/cape");
     private static final Path DEFAULT_CONFIG = CONFIG_DIR.resolve("default.json");
     private static final Path SERVER_CONFIG = CONFIG_DIR.resolve("servers.json");
     private static final Path WAYPOINTS_DIR = CONFIG_DIR.resolve("FarmingWaypoints");

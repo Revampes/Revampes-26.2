@@ -12,12 +12,12 @@ public abstract class EntityRenderStateMixin implements IEntityRenderState {
     private Entity entity;
 
     @Override
-    public Entity frosty$getEntity() {
+    public Entity revampes$getEntity() {
         return entity;
     }
 
     @Override
-    public void frosty$setEntity(Entity entity) {
+    public void revampes$setEntity(Entity entity) {
         this.entity = entity;
     }
 }

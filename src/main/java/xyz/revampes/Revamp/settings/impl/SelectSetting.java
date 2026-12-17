@@ -1,6 +1,6 @@
 package xyz.revampes.Revamp.settings.impl;
 
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.SettingUpdateEvent;
 import xyz.revampes.Revamp.modules.Module;
 import xyz.revampes.Revamp.modules.impl.client.UI;
@@ -46,7 +46,7 @@ public class SelectSetting extends Setting {
 
     public void setValue(double newValue) {
         this.defaultValue = newValue;
-        Frosty.EVENT_BUS.post(new SettingUpdateEvent());
+        Revampes.EVENT_BUS.post(new SettingUpdateEvent());
     }
 
     public String[] getOptions() {

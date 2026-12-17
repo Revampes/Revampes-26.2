@@ -14,7 +14,7 @@ import org.joml.Matrix3x2fStack;
  * turns a 12px radius into a visible staircase.
  *
  * <p>Instead this draws a nine-slice from a pre rendered, anti aliased silhouette
- * ({@code frosty:dungeons/ui/rounded.png}, linear filtered and clamped through its
+ * ({@code revampes:dungeons/ui/rounded.png}, linear filtered and clamped through its
  * {@code .png.mcmeta}): the four corners are blitted from the curved regions of the atlas, the
  * edges and the centre are stretched from the straight ones. Corners and edges therefore stay
  * smooth at any radius, any GUI scale and any fractional position, at the cost of nine quads.
@@ -26,11 +26,11 @@ public final class RoundedRects {
     private static final int ATLAS_SIZE = SLICE * 2 + 1;
 
     private static final Identifier ATLAS =
-            Identifier.fromNamespaceAndPath("frosty", "dungeons/ui/rounded.png");
+            Identifier.fromNamespaceAndPath("revampes", "dungeons/ui/rounded.png");
 
     /** Same corner geometry as the atlas above, but with the area outside the corner opaque. */
     private static final Identifier CUTOUT =
-            Identifier.fromNamespaceAndPath("frosty", "dungeons/ui/rounded_cutout.png");
+            Identifier.fromNamespaceAndPath("revampes", "dungeons/ui/rounded_cutout.png");
     private static final int CUTOUT_SIZE = SLICE * 2 + 1;
 
     private static final float[] CUT_TOP_LEFT = {0, 0, SLICE, SLICE};

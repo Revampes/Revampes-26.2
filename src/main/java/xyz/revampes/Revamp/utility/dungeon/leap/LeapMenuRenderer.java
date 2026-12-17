@@ -15,7 +15,7 @@ import xyz.revampes.Revamp.utility.render.RoundedRects;
 
 import java.util.List;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 /**
  * The circular leap menu, ported from yqloss' {@code YCLeapMenuScreen}.

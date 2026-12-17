@@ -28,7 +28,7 @@ public abstract class ScreenMixin {
      * background mixin to know whether the chest should be hidden.
      */
     @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At("HEAD"))
-    private void frosty$refreshTerminal(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void revampes$refreshTerminal(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         BetterTerminal module = ModuleManager.betterTerminal;
         if (module == null) return;
 

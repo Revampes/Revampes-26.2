@@ -14,7 +14,7 @@ public interface ItemInHandRendererAccessor {
      * {@code ItemRenderer#transformFirstPersonItem}.
      */
     @Invoker("applyItemArmTransform")
-    void frosty$applyItemArmTransform(PoseStack poseStack, HumanoidArm arm, float inverseArmHeight);
+    void revampes$applyItemArmTransform(PoseStack poseStack, HumanoidArm arm, float inverseArmHeight);
 
     /**
      * Swing offset of the arm, the modern counterpart of the swing rotations inside
@@ -22,5 +22,5 @@ public interface ItemInHandRendererAccessor {
      * sword was held in the blocking pose, which is the "1.7 block hit" animation.
      */
     @Invoker("applyItemArmAttackTransform")
-    void frosty$applyItemArmAttackTransform(PoseStack poseStack, HumanoidArm arm, float swingProgress);
+    void revampes$applyItemArmAttackTransform(PoseStack poseStack, HumanoidArm arm, float swingProgress);
 }

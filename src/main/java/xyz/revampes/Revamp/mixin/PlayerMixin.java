@@ -20,7 +20,7 @@ import xyz.revampes.Revamp.utility.Rotations;
 public abstract class PlayerMixin {
 
     @Unique
-    private float frosty$originalYaw;
+    private float revampes$originalYaw;
 
     @Inject(
             method = "causeExtraKnockback(Lnet/minecraft/world/entity/Entity;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/damagesource/DamageSource;FZ)V",
@@ -29,7 +29,7 @@ public abstract class PlayerMixin {
     private void hookFixRotationPre(Entity entity, float knockbackAmount, Vec3 oldMovement, DamageSource damageSource, float damage, boolean comesFromEffect, CallbackInfo ci) {
         Player self = (Player) (Object) this;
         if (self == Minecraft.getInstance().player && MoveFix.shouldApply()) {
-            frosty$originalYaw = self.getYRot();
+            revampes$originalYaw = self.getYRot();
             self.setYRot(Rotations.serverYaw);
         }
     }
@@ -41,7 +41,7 @@ public abstract class PlayerMixin {
     private void hookFixRotationPost(Entity entity, float knockbackAmount, Vec3 oldMovement, DamageSource damageSource, float damage, boolean comesFromEffect, CallbackInfo ci) {
         Player self = (Player) (Object) this;
         if (self == Minecraft.getInstance().player && MoveFix.shouldApply()) {
-            self.setYRot(frosty$originalYaw);
+            self.setYRot(revampes$originalYaw);
         }
     }
 

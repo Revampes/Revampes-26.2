@@ -4,7 +4,7 @@ import net.minecraft.world.entity.Entity;
 
 public interface IEntityRenderState {
 
-    Entity frosty$getEntity();
+    Entity revampes$getEntity();
 
-    void frosty$setEntity(Entity entity);
+    void revampes$setEntity(Entity entity);
 }

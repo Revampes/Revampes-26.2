@@ -14,7 +14,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.Render3DEvent;
 
 @Mixin(LevelRenderer.class)
@@ -38,6 +38,6 @@ public class LevelRendererMixin
                 cameraState.pos.y(),
                 cameraState.pos.z()
         );
-        Frosty.EVENT_BUS.post(event);
+        Revampes.EVENT_BUS.post(event);
     }
 }

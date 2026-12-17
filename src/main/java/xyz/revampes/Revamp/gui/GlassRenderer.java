@@ -31,9 +31,9 @@ public final class GlassRenderer {
     private static final int BLUR_RADIUS = 18;
     private static final int MAX_RADIUS = 64;
     private static final int BUFFER_USAGE = GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE;
-    private static final Identifier GLASS_VERTEX = Identifier.parse("frosty:blit_fullscreen");
-    private static final Identifier GLASS_FRAGMENT = Identifier.parse("frosty:liquid_glass");
-    private static final Identifier BLUR_FRAGMENT = Identifier.parse("frosty:liquid_glass_blur");
+    private static final Identifier GLASS_VERTEX = Identifier.parse("revampes:blit_fullscreen");
+    private static final Identifier GLASS_FRAGMENT = Identifier.parse("revampes:liquid_glass");
+    private static final Identifier BLUR_FRAGMENT = Identifier.parse("revampes:liquid_glass_blur");
 
     private static Panel panel;
     private static RenderPipeline glassPipeline;
@@ -84,18 +84,18 @@ public final class GlassRenderer {
         if (quadBuffer == null) {
             ByteBuffer data = ByteBuffer.allocateDirect(48).order(ByteOrder.nativeOrder());
             data.asFloatBuffer().put(new float[]{0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0});
-            quadBuffer = RenderSystem.getDevice().createBuffer(() -> "frosty-glass-quad", GpuBuffer.USAGE_VERTEX, data);
-            samplerInfo = RenderSystem.getDevice().createBuffer(() -> "frosty-glass-sampler-info", BUFFER_USAGE, 16);
-            panelInfo = RenderSystem.getDevice().createBuffer(() -> "frosty-glass-panel-info", BUFFER_USAGE, 96);
+            quadBuffer = RenderSystem.getDevice().createBuffer(() -> "revampes-glass-quad", GpuBuffer.USAGE_VERTEX, data);
+            samplerInfo = RenderSystem.getDevice().createBuffer(() -> "revampes-glass-sampler-info", BUFFER_USAGE, 16);
+            panelInfo = RenderSystem.getDevice().createBuffer(() -> "revampes-glass-panel-info", BUFFER_USAGE, 96);
             long blurSize = 16L + (long) (MAX_RADIUS + 1) * 16L;
-            blurXConfig = RenderSystem.getDevice().createBuffer(() -> "frosty-glass-blur-x", BUFFER_USAGE, blurSize);
-            blurYConfig = RenderSystem.getDevice().createBuffer(() -> "frosty-glass-blur-y", BUFFER_USAGE, blurSize);
+            blurXConfig = RenderSystem.getDevice().createBuffer(() -> "revampes-glass-blur-x", BUFFER_USAGE, blurSize);
+            blurYConfig = RenderSystem.getDevice().createBuffer(() -> "revampes-glass-blur-y", BUFFER_USAGE, blurSize);
         }
         if (blurred == null || blurred.getWidth(0) != width || blurred.getHeight(0) != height) {
             closeBlurTargets();
-            blurTemp = createTarget("frosty-glass-blur-temp", width, height);
+            blurTemp = createTarget("revampes-glass-blur-temp", width, height);
             blurTempView = RenderSystem.getDevice().createTextureView(blurTemp);
-            blurred = createTarget("frosty-glass-blur-result", width, height);
+            blurred = createTarget("revampes-glass-blur-result", width, height);
             blurredView = RenderSystem.getDevice().createTextureView(blurred);
         }
     }
@@ -109,7 +109,7 @@ public final class GlassRenderer {
         }
 
         return RenderPipelines.register(RenderPipeline.builder()
-                .withLocation(Identifier.parse("frosty:pipeline/" + name))
+                .withLocation(Identifier.parse("revampes:pipeline/" + name))
                 .withVertexShader(GLASS_VERTEX)
                 .withFragmentShader(fragment)
                 .withBindGroupLayout(layout.build())
@@ -182,7 +182,7 @@ public final class GlassRenderer {
 
     private static void composite(RenderTarget mainTarget) {
         try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
-                () -> "frosty liquid glass", mainTarget.getColorTextureView(), Optional.empty(),
+                () -> "revampes liquid glass", mainTarget.getColorTextureView(), Optional.empty(),
                 mainTarget.useDepth ? mainTarget.getDepthTextureView() : null, OptionalDouble.empty())) {
             pass.setPipeline(glassPipeline);
             RenderSystem.bindDefaultUniforms(pass);
@@ -197,7 +197,7 @@ public final class GlassRenderer {
 
     private static void draw(CommandEncoder encoder, GpuTextureView output,
                              RenderPipeline pipeline, GpuBuffer config, String samplerName, GpuTextureView input) {
-        try (RenderPass pass = encoder.createRenderPass(() -> "frosty liquid glass blur", output, Optional.empty())) {
+        try (RenderPass pass = encoder.createRenderPass(() -> "revampes liquid glass blur", output, Optional.empty())) {
             pass.setPipeline(pipeline);
             RenderSystem.bindDefaultUniforms(pass);
             pass.setUniform("SamplerInfo", samplerInfo);

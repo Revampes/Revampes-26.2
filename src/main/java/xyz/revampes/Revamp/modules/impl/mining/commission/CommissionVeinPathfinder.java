@@ -9,7 +9,7 @@ import java.util.concurrent.Executors;
 
 public class CommissionVeinPathfinder {
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor(r -> {
-        Thread thread = new Thread(r, "frosty-commission-pathfinder");
+        Thread thread = new Thread(r, "revampes-commission-pathfinder");
         thread.setDaemon(true);
         return thread;
     });

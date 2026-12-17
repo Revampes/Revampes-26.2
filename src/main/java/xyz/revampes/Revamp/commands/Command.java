@@ -1,7 +1,7 @@
 package xyz.revampes.Revamp.commands;
 
 import net.minecraft.network.chat.Component;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.utility.Utils;
 
 import java.util.ArrayList;

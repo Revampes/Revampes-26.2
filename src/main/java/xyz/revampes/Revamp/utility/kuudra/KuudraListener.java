@@ -5,7 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.protocol.game.ClientboundSetTimePacket;
 import net.minecraft.world.entity.monster.Giant;
 import net.minecraft.world.phys.Vec3;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.PreUpdateEvent;
 import xyz.revampes.Revamp.events.impl.ReceiveMessageEvent;
 import xyz.revampes.Revamp.events.impl.ReceivePacketEvent;
@@ -13,7 +13,6 @@ import xyz.revampes.Revamp.events.impl.ScreenClickEvent;
 import xyz.revampes.Revamp.events.impl.TitleReceivedEvent;
 import xyz.revampes.Revamp.events.impl.kuudra.SupplyProgressEvent;
 import xyz.revampes.Revamp.utility.EntityDetectorUtil;
-import xyz.revampes.Revamp.utility.LocationUtils;
 import xyz.revampes.Revamp.utility.ServerUtils;
 import xyz.revampes.Revamp.utility.StringUtils;
 
@@ -30,7 +29,6 @@ public final class KuudraListener {
 
     private static final Minecraft mc = Minecraft.getInstance();
     private static final int ENVIRONMENT_CHECK_INTERVAL_TICKS = 10;
-    private static final int DEBUG_LOG_INTERVAL_TICKS = 100;
 
     private static final Pattern SUPPLY_PROGRESS_PATTERN = Pattern.compile("^\\[[| ]+]\\s*(\\d+)%$");
 
@@ -54,10 +52,6 @@ public final class KuudraListener {
 
         if (kuudraState.phase() == KuudraPhase.SUPPLIES) {
             updateSupplyPositions();
-        }
-
-        if (tickCounter % DEBUG_LOG_INTERVAL_TICKS == 0) {
-            logDebugState();
         }
     }
 
@@ -106,7 +100,7 @@ public final class KuudraListener {
         if (mc.player == null) return;
 
         Vec3 playerPos = mc.player.position();
-        Frosty.EVENT_BUS.post(new SupplyProgressEvent(
+        Revampes.EVENT_BUS.post(new SupplyProgressEvent(
                 supplyState.findSupplyNear(playerPos, 3),
                 PreSpot.fromPlayerPosition(playerPos),
                 event.getMessage(),
@@ -126,25 +120,5 @@ public final class KuudraListener {
                 .toList();
 
         supplyState.updateSupplyPositions(positions);
-    }
-
-    private void logDebugState() {
-        if (mc.player == null) return;
-
-        List<Giant> giants = EntityDetectorUtil.getAllGiants();
-        long belowY = giants.stream().filter(g -> g.getY() < 67.0).count();
-        long skulls = giants.stream().filter(EntityDetectorUtil::isHoldingSkull).count();
-
-        Frosty.LOGGER.info(
-                "[Kuudra/debug] phase={} area='{}' giants={} (y<67:{} skull:{}) carriers={} supplies={} missingPre={} progress={} preSpot={}",
-                kuudraState.phase(),
-                LocationUtils.getCurrentArea(),
-                giants.size(), belowY, skulls,
-                EntityDetectorUtil.getSupplyCarriers().size(),
-                supplyState.getActiveSupplies().size(),
-                supplyState.getMissingPre(),
-                supplyState.getCurrentSupplyProgress(),
-                supplyState.getDetectedPreSpot()
-        );
     }
 }

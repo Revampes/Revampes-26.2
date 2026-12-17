@@ -14,7 +14,7 @@ import com.google.gson.JsonObject;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.modules.Module;
 import xyz.revampes.Revamp.settings.impl.ActionButtonSetting;
 import xyz.revampes.Revamp.utility.LocationUtils;
@@ -117,7 +117,7 @@ public class DiscordPresence extends Module {
         try {
             if (Desktop.isDesktopSupported()) Desktop.getDesktop().browse(URI.create(link));
         } catch (Exception exception) {
-            Frosty.LOGGER.warn("Unable to open Discord Presence link: {}", link, exception);
+            Revampes.LOGGER.warn("Unable to open Discord Presence link: {}", link, exception);
         }
     }
 
@@ -134,7 +134,7 @@ public class DiscordPresence extends Module {
             stop();
             this.clientId = clientId.trim();
             this.executor = Executors.newSingleThreadScheduledExecutor(r -> {
-                Thread thread = new Thread(r, "frosty-discord-presence");
+                Thread thread = new Thread(r, "revampes-discord-presence");
                 thread.setDaemon(true);
                 return thread;
             });
@@ -171,7 +171,7 @@ public class DiscordPresence extends Module {
                 connection.setActivity(latest, startedAt);
             } catch (Exception exception) {
                 closeConnection();
-                Frosty.LOGGER.debug("Discord IPC update failed; will retry.", exception);
+                Revampes.LOGGER.debug("Discord IPC update failed; will retry.", exception);
             }
         }
 

@@ -20,13 +20,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xyz.revampes.Revamp.interfaces.IEntityRenderState;
 import xyz.revampes.Revamp.modules.ModuleManager;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 @Mixin(CustomHeadLayer.class)
 public abstract class CustomHeadLayerMixin<S extends LivingEntityRenderState, M extends EntityModel<S> & HeadedModel> {
     @Inject(method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;FF)V", at = @At("HEAD"), cancellable = true)
     private void onRender(PoseStack matrixStack, SubmitNodeCollector orderedRenderCommandQueue, int i, S livingEntityRenderState, float f, float g, CallbackInfo ci) {
-        Entity entity = ((IEntityRenderState) livingEntityRenderState).frosty$getEntity();
+        Entity entity = ((IEntityRenderState) livingEntityRenderState).revampes$getEntity();
         if (livingEntityRenderState instanceof AvatarRenderState && ModuleManager.armorHider.isEnabled() && ModuleManager.armorHider.head.isToggled()) {
             if (ModuleManager.armorHider.selfOnly.isToggled() && entity != mc.player) {
                 return;

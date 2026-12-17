@@ -18,7 +18,7 @@ import xyz.revampes.Revamp.modules.impl.render.PlayerESP;
 import xyz.revampes.Revamp.modules.impl.render.blockanimation.BlockAnimation;
 import xyz.revampes.Revamp.utility.Rotations;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 @Mixin(AvatarRenderer.class)
 public abstract class AvatarRendererMixin extends LivingEntityRenderer<Avatar, AvatarRenderState, PlayerModel> {

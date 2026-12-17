@@ -14,20 +14,20 @@ public abstract class Vec3Mixin implements IVec3d {
     @Shadow @Final @Mutable public double z;
 
     @Override
-    public void frosty$set(double x, double y, double z) {
+    public void revampes$set(double x, double y, double z) {
         this.x = x;
         this.y = y;
         this.z = z;
     }
 
     @Override
-    public void frosty$setXZ(double x, double z) {
+    public void revampes$setXZ(double x, double z) {
         this.x = x;
         this.z = z;
     }
 
     @Override
-    public void frosty$setY(double y) {
+    public void revampes$setY(double y) {
         this.y = y;
     }
 }

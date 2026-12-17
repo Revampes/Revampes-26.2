@@ -4,7 +4,7 @@ import net.minecraft.world.entity.player.Input;
 
 public interface IInput {
 
-    Input frosty$getInitial();
+    Input revampes$getInitial();
 
-    Input frosty$getUntransformed();
+    Input revampes$getUntransformed();
 }

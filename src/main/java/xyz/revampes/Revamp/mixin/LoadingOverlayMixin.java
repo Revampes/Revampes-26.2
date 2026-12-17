@@ -19,7 +19,7 @@ import java.awt.*;
 
 @Mixin(LoadingOverlay.class)
 public abstract class LoadingOverlayMixin {
-    private static final Identifier FROSTY_ICON = Identifier.fromNamespaceAndPath("frosty", "icon.png");
+    private static final Identifier FROSTY_ICON = Identifier.fromNamespaceAndPath("revampes", "icon.png");
 
     private static boolean initialLaunchComplete = false;
 
@@ -29,7 +29,7 @@ public abstract class LoadingOverlayMixin {
     @Shadow private long fadeOutStart;
 
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-    private void frosty$extractLoadingOverlay(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void revampes$extractLoadingOverlay(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         if (initialLaunchComplete) {
             return;
         }

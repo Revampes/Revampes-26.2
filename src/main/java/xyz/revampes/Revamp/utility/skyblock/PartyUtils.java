@@ -2,7 +2,7 @@ package xyz.revampes.Revamp.utility.skyblock;
 
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.client.Minecraft;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.ReceiveMessageEvent;
 
 import java.util.ArrayList;
@@ -36,7 +36,7 @@ public final class PartyUtils {
     private boolean inParty;
 
     private PartyUtils() {
-        Frosty.EVENT_BUS.subscribe(this);
+        Revampes.EVENT_BUS.subscribe(this);
     }
 
     /** Initializes the party tracker even when chat commands are disabled. */

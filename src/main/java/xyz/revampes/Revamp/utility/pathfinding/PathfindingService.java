@@ -17,7 +17,7 @@ import java.util.concurrent.Executors;
 public class PathfindingService {
 
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "frosty-pathfinder");
+        Thread t = new Thread(r, "revampes-pathfinder");
         t.setDaemon(true);
         return t;
     });

@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "frosty",
+	"id": "revampes",
 	"version": "${version}",
 	"name": "Revampes",
 	"description": "Skyblock QOL Mod",
@@ -9,20 +9,20 @@
 	],
 	"contact": {
 		"homepage": "",
-		"sources": "https://github.com/WhatsYouss/Frosty"
+		"sources": "https://github.com/Revampes/Revampes-26.2"
 	},
 	"license": "GPL-3.0",
-	"icon": "assets/frosty/icon.png",
+	"icon": "assets/revampes/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"xyz.revampes.Revamp.Frosty"
+			"xyz.revampes.Revamp.Revampes"
 		]
 	},
 	"mixins": [
-		"frosty.mixins.json"
+		"revampes.mixins.json"
 	],
-	"accessWidener": "frosty.accesswidener",
+	"accessWidener": "revampes.accesswidener",
 	"depends": {
 		"fabricloader": ">=0.16.14",
 		"minecraft": "*",

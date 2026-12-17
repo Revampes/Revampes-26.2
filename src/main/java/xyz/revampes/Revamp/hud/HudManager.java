@@ -19,7 +19,7 @@ import java.util.List;
 /**
  * Registry and layout store for the on-screen widgets.
  *
- * <p>Positions are kept in {@code config/Frosty/hud.json} and can only be changed by
+ * <p>Positions are kept in {@code config/Revampes/hud.json} and can only be changed by
  * dragging a widget inside {@link HudEditorScreen}.
  */
 public final class HudManager {
@@ -32,7 +32,7 @@ public final class HudManager {
     }
 
     private static Path configFile() {
-        return Minecraft.getInstance().gameDirectory.toPath().resolve("config/Frosty/hud.json");
+        return Minecraft.getInstance().gameDirectory.toPath().resolve("config/Revampes/hud.json");
     }
 
     public static void register(HudWidget widget) {

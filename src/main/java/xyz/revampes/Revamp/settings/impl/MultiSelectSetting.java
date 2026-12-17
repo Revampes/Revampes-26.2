@@ -1,6 +1,6 @@
 package xyz.revampes.Revamp.settings.impl;
 
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.SettingUpdateEvent;
 import xyz.revampes.Revamp.settings.Setting;
 
@@ -46,7 +46,7 @@ public class MultiSelectSetting extends Setting {
         if (selected[index] == value) return;
 
         selected[index] = value;
-        Frosty.EVENT_BUS.post(new SettingUpdateEvent());
+        Revampes.EVENT_BUS.post(new SettingUpdateEvent());
     }
 
     public List<String> getSelectedNames() {

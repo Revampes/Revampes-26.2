@@ -13,7 +13,7 @@ import org.lwjgl.glfw.GLFW;
 public final class CroesusKeyMappings {
 
     private static final KeyMapping.Category FROSTY_CATEGORY =
-            KeyMapping.Category.register(Identifier.fromNamespaceAndPath("frosty", "croesus"));
+            KeyMapping.Category.register(Identifier.fromNamespaceAndPath("revampes", "croesus"));
 
     private static KeyMapping advancePageKey;
     private static KeyMapping goBackPageKey;
@@ -27,14 +27,14 @@ public final class CroesusKeyMappings {
         registered = true;
 
         advancePageKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.frosty.advance-croesus-page",
+                "key.revampes.advance-croesus-page",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT,
                 FROSTY_CATEGORY
         ));
 
         goBackPageKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.frosty.go-back-croesus-page",
+                "key.revampes.go-back-croesus-page",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_LEFT,
                 FROSTY_CATEGORY

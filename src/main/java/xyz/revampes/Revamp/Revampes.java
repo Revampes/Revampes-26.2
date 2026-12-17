@@ -31,8 +31,8 @@ import java.io.FileInputStream;
 import java.lang.invoke.MethodHandles;
 import java.util.function.Supplier;
 
-public class Frosty implements ModInitializer {
-	public static final String MOD_ID = "frosty";
+public class Revampes implements ModInitializer {
+	public static final String MOD_ID = "revampes";
 	public static Minecraft mc;
 	public static final IEventBus EVENT_BUS = new EventBus();
 	boolean applied = false;
@@ -45,7 +45,7 @@ public class Frosty implements ModInitializer {
 	public ModuleManager moduleManager;
 	public CommandManager commandManager;
 
-	public Frosty() {
+	public Revampes() {
 		moduleManager = new ModuleManager();
 		commandManager = new CommandManager();
 	}

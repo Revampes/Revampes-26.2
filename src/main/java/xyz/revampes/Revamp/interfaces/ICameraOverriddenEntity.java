@@ -1,11 +1,11 @@
 package xyz.revampes.Revamp.interfaces;
 
 public interface ICameraOverriddenEntity {
-    public float frosty$getCameraPitch();
+    public float revampes$getCameraPitch();
 
-    public float frosty$getCameraYaw();
+    public float revampes$getCameraYaw();
 
-    public void frosty$setCameraPitch(float var1);
+    public void revampes$setCameraPitch(float var1);
 
-    public void frosty$setCameraYaw(float var1);
+    public void revampes$setCameraYaw(float var1);
 }

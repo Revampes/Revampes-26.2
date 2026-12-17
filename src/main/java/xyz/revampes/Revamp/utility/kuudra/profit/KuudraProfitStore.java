@@ -71,6 +71,6 @@ public final class KuudraProfitStore {
     }
 
     private static Path file() {
-        return FabricLoader.getInstance().getConfigDir().resolve("Frosty/kuudra_profit.json");
+        return FabricLoader.getInstance().getConfigDir().resolve("Revampes/kuudra_profit.json");
     }
 }

@@ -9,7 +9,7 @@ import xyz.revampes.Revamp.modules.impl.client.UI;
 
 import java.awt.*;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public class LanguageSelectScreen extends Screen {
     private final Screen nextScreen;

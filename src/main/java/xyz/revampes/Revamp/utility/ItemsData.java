@@ -26,7 +26,7 @@ public class ItemsData {
     private final Map<String, GameProfile> cachedItems = new HashMap<>();
 
     private ItemsData() {
-        try (InputStream is = getClass().getResourceAsStream("/assets/frosty/ItemDataSet.json")) {
+        try (InputStream is = getClass().getResourceAsStream("/assets/revampes/ItemDataSet.json")) {
             if (is != null) {
                 itemIds = new Gson().fromJson(new InputStreamReader(is),
                         new TypeToken<Map<String, Map<String, String>>>(){}.getType());

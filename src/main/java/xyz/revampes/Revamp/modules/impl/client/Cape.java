@@ -2,7 +2,7 @@ package xyz.revampes.Revamp.modules.impl.client;
 
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.resources.Identifier;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.SettingUpdateEvent;
 import xyz.revampes.Revamp.modules.Module;
 import xyz.revampes.Revamp.settings.impl.InputSetting;
@@ -15,7 +15,7 @@ public class Cape extends Module {
     public SelectSetting cape;
     public InputSetting customCape;
 
-    private String[] capes = new String[]{"Frosty 1", "Frosty 2"};
+    private String[] capes = new String[]{"Revampes 1", "Revampes 2"};
     private Identifier currentCape = null;
 
     public Cape() {
@@ -58,7 +58,7 @@ public class Cape extends Module {
     }
 
     private void loadCapes() {
-        File capeFolder = new File(mc.gameDirectory, "config/Frosty/cape");
+        File capeFolder = new File(mc.gameDirectory, "config/Revampes/cape");
     }
 
     public void applyCape() {
@@ -68,32 +68,32 @@ public class Cape extends Module {
 
         if (customCape.getValue() == null || customCape.getValue().isEmpty()) {
             if (cape.getValue() == 0) {
-                currentCape = Identifier.fromNamespaceAndPath("frosty", "capes/frosty_1.png");
+                currentCape = Identifier.fromNamespaceAndPath("revampes", "capes/revampes_1.png");
             } else if (cape.getValue() == 1) {
-                currentCape = Identifier.fromNamespaceAndPath("frosty", "capes/frosty_2.png");
+                currentCape = Identifier.fromNamespaceAndPath("revampes", "capes/revampes_2.png");
             }
         } else {
             try {
-                File capeFile = new File(mc.gameDirectory, "config/Frosty/cape/" + customCape.getValue());
+                File capeFile = new File(mc.gameDirectory, "config/Revampes/cape/" + customCape.getValue());
                 if (capeFile.exists() && capeFile.isFile()) {
-                    currentCape = Identifier.fromNamespaceAndPath("frosty", "capes/" + customCape.getValue());
-                    Frosty.registerCapeTexture(currentCape, capeFile);
+                    currentCape = Identifier.fromNamespaceAndPath("revampes", "capes/" + customCape.getValue());
+                    Revampes.registerCapeTexture(currentCape, capeFile);
                 } else {
                     try {
-                        File capeFile2 = new File(mc.gameDirectory, "config/Frosty/cape/" + customCape.getValue() + ".png");
+                        File capeFile2 = new File(mc.gameDirectory, "config/Revampes/cape/" + customCape.getValue() + ".png");
                         if (capeFile2.exists() && capeFile2.isFile()) {
-                            currentCape = Identifier.fromNamespaceAndPath("frosty", "capes/" + customCape.getValue());
-                            Frosty.registerCapeTexture(currentCape, capeFile2);
+                            currentCape = Identifier.fromNamespaceAndPath("revampes", "capes/" + customCape.getValue());
+                            Revampes.registerCapeTexture(currentCape, capeFile2);
                         }
                     } catch (Exception e) {
                         Utils.addChatMessage("§cCannot find cape file: " + customCape.getValue() + ".png");
                         loadCapes();
-                        currentCape = Identifier.fromNamespaceAndPath("frosty", "capes/frosty_1.png");
+                        currentCape = Identifier.fromNamespaceAndPath("revampes", "capes/revampes_1.png");
                     }
                 }
             } catch (Exception e) {
                 Utils.addChatMessage("§cAn error on apply cape: " + e.getMessage());
-                currentCape = Identifier.fromNamespaceAndPath("frosty", "capes/frosty_1.png");
+                currentCape = Identifier.fromNamespaceAndPath("revampes", "capes/revampes_1.png");
             }
         }
     }

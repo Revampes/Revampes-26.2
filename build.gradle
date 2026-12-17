@@ -58,7 +58,7 @@ dependencies {
 }
 
 loom {
-	accessWidenerPath = file("src/main/resources/frosty.accesswidener")
+	accessWidenerPath = file("src/main/resources/revampes.accesswidener")
 }
 
 processResources {
@@ -109,7 +109,7 @@ loom {
 	}
 
 	mixin {
-		defaultRefmapName.set("frosty.mixins.refmap.json")
+		defaultRefmapName.set("revampes.mixins.refmap.json")
 	}
 }
 

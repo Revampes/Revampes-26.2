@@ -12,7 +12,7 @@ import xyz.revampes.Revamp.modules.ModuleManager;
 import xyz.revampes.Revamp.interfaces.IChatComponent;
 import xyz.revampes.Revamp.utility.Utils;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 @Mixin(ChatScreen.class)
 public abstract class ChatScreenMixin {
@@ -33,6 +33,6 @@ public abstract class ChatScreenMixin {
 
     private static Component findMessageAt(ChatComponent chat, double mouseX, double mouseY, int screenHeight) {
         IChatComponent access = (IChatComponent) chat;
-        return access.frosty$getMessageAt(mouseX, mouseY, screenHeight);
+        return access.revampes$getMessageAt(mouseX, mouseY, screenHeight);
     }
 }

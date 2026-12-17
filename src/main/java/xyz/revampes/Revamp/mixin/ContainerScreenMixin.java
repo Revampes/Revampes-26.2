@@ -24,11 +24,11 @@ import xyz.revampes.Revamp.modules.impl.dungeon.LeapMenu;
 public abstract class ContainerScreenMixin {
 
     @Unique
-    private boolean frosty$backgroundScaled;
+    private boolean revampes$backgroundScaled;
 
     @Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
-    private void frosty$beforeBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        frosty$backgroundScaled = false;
+    private void revampes$beforeBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        revampes$backgroundScaled = false;
 
         ContainerScreen screen = (ContainerScreen) (Object) this;
 
@@ -52,13 +52,13 @@ public abstract class ContainerScreenMixin {
         Matrix3x2fStack pose = context.pose();
         pose.pushMatrix();
         pose.scale(scale, scale);
-        frosty$backgroundScaled = true;
+        revampes$backgroundScaled = true;
     }
 
     @Inject(method = "extractBackground", at = @At("RETURN"))
-    private void frosty$afterBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        if (!frosty$backgroundScaled) return;
-        frosty$backgroundScaled = false;
+    private void revampes$afterBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        if (!revampes$backgroundScaled) return;
+        revampes$backgroundScaled = false;
         context.pose().popMatrix();
     }
 }

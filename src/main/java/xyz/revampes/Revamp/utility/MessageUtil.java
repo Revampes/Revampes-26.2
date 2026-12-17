@@ -3,7 +3,7 @@ package xyz.revampes.Revamp.utility;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.HudNotificationEvent;
 
 /**
@@ -19,7 +19,7 @@ public enum MessageUtil {
     PARTY();
 
     private static final Minecraft mc = Minecraft.getInstance();
-    private static final String PREFIX = "§d§l[Frosty] §r";
+    private static final String PREFIX = "§d§l[Revampes] §r";
 
     private final String color;
 
@@ -56,6 +56,6 @@ public enum MessageUtil {
 
     /** Posts the big centred HUD notification IQAddons shows for Kuudra alerts. */
     public static void showAlert(String message, int durationTicks) {
-        mc.execute(() -> Frosty.EVENT_BUS.post(new HudNotificationEvent(message, durationTicks)));
+        mc.execute(() -> Revampes.EVENT_BUS.post(new HudNotificationEvent(message, durationTicks)));
     }
 }

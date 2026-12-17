@@ -28,7 +28,7 @@ public abstract class LivingEntityMixin extends EntityMixin {
         if ((Object) this != Minecraft.getInstance().player) return;
 
         JumpEvent jumpEvent = new JumpEvent(this.getJumpPower(), this.getYRot(), this.isSprinting());
-        xyz.revampes.Revamp.Frosty.EVENT_BUS.post(jumpEvent);
+        xyz.revampes.Revamp.Revampes.EVENT_BUS.post(jumpEvent);
 
         if (jumpEvent.isCancelled()) {
             ci.cancel();

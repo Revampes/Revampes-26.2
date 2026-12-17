@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.modules.ModuleManager;
 
 @Mixin(PlayerInfo.class)
@@ -21,7 +21,7 @@ public class PlayerInfoMixin {
     @Inject(method = "getSkin", at = @At("TAIL"), cancellable = true)
     private void getSkinTextures(CallbackInfoReturnable<PlayerSkin> cir) {
         PlayerSkin original = cir.getReturnValue();
-        if (Frosty.mc.player != null && profile.id().equals(Frosty.mc.player.getUUID())) {
+        if (Revampes.mc.player != null && profile.id().equals(Revampes.mc.player.getUUID())) {
             if (ModuleManager.cape.isEnabled()) {
                 Identifier capeTexture = ModuleManager.cape.getCurrentCape();
 

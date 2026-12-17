@@ -4,17 +4,17 @@ import net.minecraft.core.Vec3i;
 import org.joml.Vector3d;
 
 public interface IVec3d {
-    void frosty$set(double x, double y, double z);
+    void revampes$set(double x, double y, double z);
 
-    default void frosty$set(Vec3i vec) {
-        frosty$set(vec.getX(), vec.getY(), vec.getZ());
+    default void revampes$set(Vec3i vec) {
+        revampes$set(vec.getX(), vec.getY(), vec.getZ());
     }
 
-    default void frosty$set(Vector3d vec) {
-        frosty$set(vec.x, vec.y, vec.z);
+    default void revampes$set(Vector3d vec) {
+        revampes$set(vec.x, vec.y, vec.z);
     }
 
-    void frosty$setXZ(double x, double z);
+    void revampes$setXZ(double x, double z);
 
-    void frosty$setY(double y);
+    void revampes$setY(double y);
 }

@@ -9,7 +9,7 @@ import xyz.revampes.Revamp.utility.RenderUtils;
 
 import java.awt.Color;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 /**
  * Colour picker for a {@link ColorSetting}: hue bar, saturation/brightness square and

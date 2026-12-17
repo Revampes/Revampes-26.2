@@ -6,13 +6,13 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import org.joml.Matrix3x2fStack;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.HudNotificationEvent;
 import xyz.revampes.Revamp.hud.HudWidget;
 
 import java.util.List;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 /**
  * Ported from IQAddons (features/widgets/KuudraNotificationsWidget).
@@ -31,7 +31,7 @@ public class KuudraNotificationsWidget extends HudWidget {
 
     public KuudraNotificationsWidget() {
         super("kuudraNotifications", "Kuudra Notifications", 0.0f, 96.0f, 3.0f);
-        Frosty.EVENT_BUS.subscribe(this);
+        Revampes.EVENT_BUS.subscribe(this);
     }
 
     @Override

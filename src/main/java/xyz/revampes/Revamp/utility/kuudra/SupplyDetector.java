@@ -3,7 +3,7 @@ package xyz.revampes.Revamp.utility.kuudra;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.Vec3;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.ReceiveMessageEvent;
 import xyz.revampes.Revamp.events.impl.kuudra.SupplyDropEvent;
 import xyz.revampes.Revamp.events.impl.kuudra.SupplyPickupEvent;
@@ -38,7 +38,7 @@ public final class SupplyDetector {
             if (player == null) return;
 
             Vec3 playerPos = player.position();
-            Frosty.EVENT_BUS.post(new SupplyPickupEvent(
+            Revampes.EVENT_BUS.post(new SupplyPickupEvent(
                     supplyState.findSupplyNear(playerPos, 3),
                     System.currentTimeMillis()
             ));
@@ -50,7 +50,7 @@ public final class SupplyDetector {
             String formattedMessage = event.getMessage().getString();
             double timeSeconds = supplyState.getElapsedTimeMillis() / 1000.0;
 
-            Frosty.EVENT_BUS.post(new SupplyPlaceEvent(
+            Revampes.EVENT_BUS.post(new SupplyPlaceEvent(
                     formattedMessage,
                     StringUtils.extractFormattedPlayerName(formattedMessage),
                     Integer.parseInt(supplyPlacedMatcher.group(2)),
@@ -62,7 +62,7 @@ public final class SupplyDetector {
         Matcher supplyDroppedMatcher = SUPPLY_DROPPED_PATTERN.matcher(strippedMessage);
         if (supplyDroppedMatcher.find()) {
             String formattedMessage = event.getMessage().getString();
-            Frosty.EVENT_BUS.post(new SupplyDropEvent(StringUtils.extractFormattedPlayerName(formattedMessage)));
+            Revampes.EVENT_BUS.post(new SupplyDropEvent(StringUtils.extractFormattedPlayerName(formattedMessage)));
             return;
         }
 
@@ -70,7 +70,7 @@ public final class SupplyDetector {
             LocalPlayer player = mc.player;
             if (player == null) return;
             supplyState.setSupplyProgress(0);
-            Frosty.EVENT_BUS.post(new SupplyDropEvent(player.getName().getString()));
+            Revampes.EVENT_BUS.post(new SupplyDropEvent(player.getName().getString()));
         }
     }
 }

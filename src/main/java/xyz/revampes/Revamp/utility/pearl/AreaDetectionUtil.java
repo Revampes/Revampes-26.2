@@ -1,7 +1,7 @@
 package xyz.revampes.Revamp.utility.pearl;
 
 import net.minecraft.client.Minecraft;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 
 import java.util.List;
 
@@ -21,7 +21,7 @@ public class AreaDetectionUtil {
     public void setAreas(List<WaypointArea> areas) {
         this.areas = areas;
         this.currentArea = null;
-        Frosty.LOGGER.debug("[Pearl] loaded {} waypoint area(s)", areas.size());
+        Revampes.LOGGER.debug("[Pearl] loaded {} waypoint area(s)", areas.size());
     }
 
     public void update() {
@@ -41,7 +41,7 @@ public class AreaDetectionUtil {
         if (previous != currentArea) {
             String from = previous != null ? previous.name() : "none";
             String to = currentArea != null ? currentArea.name() : "none";
-            Frosty.LOGGER.debug("[Pearl] area: {} -> {}", from, to);
+            Revampes.LOGGER.debug("[Pearl] area: {} -> {}", from, to);
         }
     }
 

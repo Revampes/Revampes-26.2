@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.ReceiveMessageEvent;
 import xyz.revampes.Revamp.interfaces.IChatComponent;
 
@@ -50,14 +50,14 @@ public abstract class IChatComponentMixin implements IChatComponent {
 
     @Inject(at = @At("HEAD"), method = "addMessage", cancellable = true)
     private void onAddMessage(Component message, MessageSignature signature, GuiMessageSource source, GuiMessageTag indicator, CallbackInfo ci) {
-        ReceiveMessageEvent event = Frosty.EVENT_BUS.post(ReceiveMessageEvent.get(message, indicator, nextId));
+        ReceiveMessageEvent event = Revampes.EVENT_BUS.post(ReceiveMessageEvent.get(message, indicator, nextId));
 
         if (event.isCancelled()) ci.cancel();
     }
 
     @Override
     @Unique
-    public Component frosty$getMessageAt(double mouseX, double mouseY, int screenHeight) {
+    public Component revampes$getMessageAt(double mouseX, double mouseY, int screenHeight) {
         if (!this.isChatFocused()) return null;
 
         double scale = Minecraft.getInstance().options.chatScale().get();

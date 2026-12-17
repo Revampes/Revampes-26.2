@@ -75,7 +75,7 @@ public class ScrollableTooltips extends Module {
             return false;
         }
 
-        Slot hoveredSlot = ((AbstractContainerScreenAccessor) screen).frosty$getHoveredSlot();
+        Slot hoveredSlot = ((AbstractContainerScreenAccessor) screen).revampes$getHoveredSlot();
         return hoveredSlot != null && hoveredSlot.hasItem();
     }
 

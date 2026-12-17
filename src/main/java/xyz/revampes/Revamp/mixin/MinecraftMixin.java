@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.config.ConfigManager;
 import xyz.revampes.Revamp.events.impl.PostUpdateEvent;
 import xyz.revampes.Revamp.events.impl.PreUpdateEvent;
@@ -28,7 +28,7 @@ public abstract class MinecraftMixin {
     public LocalPlayer player;
 
     @Unique
-    private boolean frosty$languagePromptShown;
+    private boolean revampes$languagePromptShown;
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void onInit(CallbackInfo info) {
@@ -40,29 +40,29 @@ public abstract class MinecraftMixin {
     private void onGetWindowTitle(CallbackInfoReturnable<String> cir) {
         if (ModuleManager.title.isEnabled()) {
             String original = ModuleManager.title.keepOriginal.isToggled() ? cir.getReturnValue() + " " : "";
-            cir.setReturnValue(original + "Frosty");
+            cir.setReturnValue(original + "Revampes");
         }
     }
     @Inject(at = @At("HEAD"), method = "tick()V")
     public void onPreTick(CallbackInfo info) {
         if (level != null && player != null) {
-            Frosty.EVENT_BUS.post(new PreUpdateEvent());
+            Revampes.EVENT_BUS.post(new PreUpdateEvent());
         }
     }
 
     @Inject(at = @At("TAIL"), method = "tick()V")
     public void onPostTick(CallbackInfo info) {
         Minecraft minecraft = (Minecraft) (Object) this;
-        if (!frosty$languagePromptShown
+        if (!revampes$languagePromptShown
                 && ConfigManager.shouldShowLanguagePrompt()
                 && minecraft.gui.screen() instanceof TitleScreen titleScreen) {
-            frosty$languagePromptShown = true;
+            revampes$languagePromptShown = true;
             minecraft.gui.setScreen(new LanguageSelectScreen(titleScreen));
             return;
         }
 
         if (level != null && player != null) {
-            Frosty.EVENT_BUS.post(new PostUpdateEvent());
+            Revampes.EVENT_BUS.post(new PostUpdateEvent());
         }
     }
 }

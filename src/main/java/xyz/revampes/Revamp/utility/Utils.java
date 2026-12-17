@@ -41,7 +41,7 @@ import xyz.revampes.Revamp.settings.impl.SliderSetting;
 
 public class Utils {
     private static final Minecraft mc = Minecraft.getInstance();
-    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("frosty.json");
+    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("revampes.json");
     public static boolean rendering3D = true;
     private static final Pattern SB_LEVEL_PATTERN = Pattern.compile("(§.)*\\[([0-9]+)\\](§.)*");
     private static ProjectionMatrixBuffer matrixBuffer;
@@ -381,7 +381,7 @@ public class Utils {
     private static ProjectionMatrixBuffer getMatrixBuffer() {
         RenderSystem.assertOnRenderThread();
         if (matrixBuffer == null) {
-            matrixBuffer = new ProjectionMatrixBuffer("frosty-projection-matrix");
+            matrixBuffer = new ProjectionMatrixBuffer("revampes-projection-matrix");
         }
         return matrixBuffer;
     }
@@ -698,13 +698,13 @@ public class Utils {
     }
 
     public static void leftClick() {
-        int attackCooldown = ((MinecraftAccessor) mc).frosty$getMissTime();
+        int attackCooldown = ((MinecraftAccessor) mc).revampes$getMissTime();
         if (attackCooldown == 10000) {
-            ((MinecraftAccessor) mc).frosty$setMissTime(0);
+            ((MinecraftAccessor) mc).revampes$setMissTime(0);
         }
 
         mc.options.keyAttack.setDown(true);
-        ((MinecraftAccessor) mc).frosty$leftClick();
+        ((MinecraftAccessor) mc).revampes$leftClick();
         mc.options.keyAttack.setDown(false);
     }
 

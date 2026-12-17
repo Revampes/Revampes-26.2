@@ -1,6 +1,6 @@
 package xyz.revampes.Revamp.settings.impl;
 
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.SettingUpdateEvent;
 import xyz.revampes.Revamp.modules.impl.client.UI;
 import xyz.revampes.Revamp.settings.Setting;
@@ -66,7 +66,7 @@ public class ButtonSetting extends Setting {
 
     public void toggle() {
         this.isEnabled = !this.isEnabled;
-        Frosty.EVENT_BUS.post(new SettingUpdateEvent());
+        Revampes.EVENT_BUS.post(new SettingUpdateEvent());
     }
 
     public void enable() {
@@ -79,6 +79,6 @@ public class ButtonSetting extends Setting {
 
     public void setEnabled(boolean b) {
         this.isEnabled = b;
-        Frosty.EVENT_BUS.post(new SettingUpdateEvent());
+        Revampes.EVENT_BUS.post(new SettingUpdateEvent());
     }
 }

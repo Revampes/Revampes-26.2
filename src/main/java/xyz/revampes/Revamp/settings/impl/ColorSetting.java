@@ -1,6 +1,6 @@
 package xyz.revampes.Revamp.settings.impl;
 
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.SettingUpdateEvent;
 import xyz.revampes.Revamp.modules.impl.client.UI;
 import xyz.revampes.Revamp.settings.Setting;
@@ -43,7 +43,7 @@ public class ColorSetting extends Setting {
         if (color != null && color.equals(this.color)) return;
 
         this.color = color;
-        Frosty.EVENT_BUS.post(new SettingUpdateEvent());
+        Revampes.EVENT_BUS.post(new SettingUpdateEvent());
     }
 
     public int getRGB() {

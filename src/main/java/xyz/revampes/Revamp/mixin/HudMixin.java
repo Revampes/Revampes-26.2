@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.Render2DEvent;
 import xyz.revampes.Revamp.events.impl.TitleReceivedEvent;
 import xyz.revampes.Revamp.modules.ModuleManager;
@@ -27,9 +27,9 @@ public abstract class HudMixin {
     private Component subtitle;
 
     @Unique
-    private String frosty$lastTitleMessage = "";
+    private String revampes$lastTitleMessage = "";
     @Unique
-    private String frosty$lastSubtitleMessage = "";
+    private String revampes$lastSubtitleMessage = "";
 
     @Inject(method = "displayScoreboardSidebar", at = @At("HEAD"), cancellable = true)
     private void onExtractScoreboardSidebar(GuiGraphicsExtractor graphics, Objective objective, CallbackInfo ci) {
@@ -55,22 +55,22 @@ public abstract class HudMixin {
         boolean hasTitle = title != null && !title.getString().isEmpty();
         boolean hasSubtitle = subtitle != null && !subtitle.getString().isEmpty();
         if (!hasTitle && !hasSubtitle) {
-            frosty$lastTitleMessage = "";
-            frosty$lastSubtitleMessage = "";
+            revampes$lastTitleMessage = "";
+            revampes$lastSubtitleMessage = "";
             return;
         }
 
         String currentTitleMessage = title == null ? "" : title.getString();
         String currentSubtitleMessage = subtitle == null ? "" : subtitle.getString();
-        if (currentTitleMessage.equals(frosty$lastTitleMessage)
-                && currentSubtitleMessage.equals(frosty$lastSubtitleMessage)) {
+        if (currentTitleMessage.equals(revampes$lastTitleMessage)
+                && currentSubtitleMessage.equals(revampes$lastSubtitleMessage)) {
             return;
         }
 
-        frosty$lastTitleMessage = currentTitleMessage;
-        frosty$lastSubtitleMessage = currentSubtitleMessage;
+        revampes$lastTitleMessage = currentTitleMessage;
+        revampes$lastSubtitleMessage = currentSubtitleMessage;
 
-        Frosty.EVENT_BUS.post(new TitleReceivedEvent(title, subtitle));
+        Revampes.EVENT_BUS.post(new TitleReceivedEvent(title, subtitle));
     }
 
     @Inject(method = "extractConfusionOverlay", at = @At("HEAD"), cancellable = true)
@@ -79,8 +79,10 @@ public abstract class HudMixin {
     }
 
     /**
-     * Hides the vanilla blindness / darkness screen overlay ({@code GUI_BLINDNESS_OVERLAY}).
-     * The camera-side effect (fog + world darkening) is filtered in {@code CameraMixin}.
+     * Hides vanilla's camera overlay texture (e.g. the pumpkin / powder-snow outline screen tint).
+     * Blindness and darkness no longer use a texture overlay in 26.2 — they are handled by
+     * {@code BlindnessFogEnvironmentMixin} (fog) and {@code LightmapRenderStateExtractorMixin}
+     * (world darkening).
      */
     @Inject(method = "extractTextureOverlay", at = @At("HEAD"), cancellable = true)
     private void onExtractTextureOverlay(GuiGraphicsExtractor graphics, Identifier texture, float opacity, CallbackInfo ci) {
@@ -101,7 +103,7 @@ public abstract class HudMixin {
 
         float tickDelta = mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
 
-        Frosty.EVENT_BUS.post(Render2DEvent.get(context, context.guiWidth(),
+        Revampes.EVENT_BUS.post(Render2DEvent.get(context, context.guiWidth(),
                 context.guiHeight(), tickDelta));
     }
 }

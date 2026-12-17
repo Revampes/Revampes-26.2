@@ -16,7 +16,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public final class DungeonMapScanner {
 
@@ -95,7 +95,7 @@ public final class DungeonMapScanner {
             try {
                 mc.level.overrideMapData(id, null);
             } catch (Exception e) {
-                System.err.println("Frosty: failed to drop dungeon map data: " + e.getMessage());
+                System.err.println("Revampes: failed to drop dungeon map data: " + e.getMessage());
             }
         }
         lastMapId = null;

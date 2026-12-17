@@ -21,8 +21,8 @@ public enum ShaderPipelines {
      */
     public static final Snippet FOGLESS_LINES_SNIPPET = RenderPipeline
             .builder(RenderPipelines.LINES_SNIPPET)
-            .withVertexShader(Identifier.parse("frosty:fogless_lines"))
-            .withFragmentShader(Identifier.parse("frosty:fogless_lines"))
+            .withVertexShader(Identifier.parse("revampes:fogless_lines"))
+            .withFragmentShader(Identifier.parse("revampes:fogless_lines"))
             .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
             .withCull(false)
             .withVertexBinding(0,
@@ -35,7 +35,7 @@ public enum ShaderPipelines {
     public static final RenderPipeline DEPTH_TEST_LINES =
             RenderPipelines.register(RenderPipeline.builder(FOGLESS_LINES_SNIPPET)
                     .withLocation(
-                            Identifier.parse("frosty:pipeline/depth_test_lines"))
+                            Identifier.parse("revampes:pipeline/depth_test_lines"))
                     .withDepthStencilState(DepthStencilState.DEFAULT).build());
 
     /**
@@ -43,7 +43,7 @@ public enum ShaderPipelines {
      */
     public static final RenderPipeline ESP_LINES =
             RenderPipelines.register(RenderPipeline.builder(FOGLESS_LINES_SNIPPET)
-                    .withLocation(Identifier.parse("frosty:pipeline/esp_lines"))
+                    .withLocation(Identifier.parse("revampes:pipeline/esp_lines"))
                     .withDepthStencilState(Optional.empty()).build());
 
     /**
@@ -51,7 +51,7 @@ public enum ShaderPipelines {
      */
     public static final RenderPipeline QUADS = RenderPipelines
             .register(RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
-                    .withLocation(Identifier.parse("frosty:pipeline/quads"))
+                    .withLocation(Identifier.parse("revampes:pipeline/quads"))
                     .withDepthStencilState(DepthStencilState.DEFAULT).build());
 
     /**
@@ -60,7 +60,7 @@ public enum ShaderPipelines {
      */
     public static final RenderPipeline ESP_QUADS = RenderPipelines
             .register(RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
-                    .withLocation(Identifier.parse("frosty:pipeline/esp_quads"))
+                    .withLocation(Identifier.parse("revampes:pipeline/esp_quads"))
                     .withDepthStencilState(Optional.empty()).build());
 
     /**
@@ -68,7 +68,7 @@ public enum ShaderPipelines {
      */
     public static final RenderPipeline ESP_QUADS_NO_CULLING = RenderPipelines
             .register(RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
-                    .withLocation(Identifier.parse("frosty:pipeline/esp_quads"))
+                    .withLocation(Identifier.parse("revampes:pipeline/esp_quads"))
                     .withDepthStencilState(Optional.empty()).withCull(false).build());
 
     /**
@@ -87,19 +87,19 @@ public enum ShaderPipelines {
 
     public static final RenderPipeline WORLD_TRIANGLES = RenderPipelines.register(
             RenderPipeline.builder(WORLD_TRIANGLES_SNIPPET)
-                    .withLocation(Identifier.parse("frosty:pipeline/world_triangles"))
+                    .withLocation(Identifier.parse("revampes:pipeline/world_triangles"))
                     .withDepthStencilState(DepthStencilState.DEFAULT)
                     .build());
 
     public static final RenderPipeline ESP_WORLD_TRIANGLES = RenderPipelines.register(
             RenderPipeline.builder(WORLD_TRIANGLES_SNIPPET)
-                    .withLocation(Identifier.parse("frosty:pipeline/esp_world_triangles"))
+                    .withLocation(Identifier.parse("revampes:pipeline/esp_world_triangles"))
                     .withDepthStencilState(Optional.empty())
                     .build());
 
     public static final RenderPipeline ENTITY_TRANSLUCENT_NO_DEPTH = RenderPipelines
             .register(copyWithoutDepth(RenderPipelines.ENTITY_TRANSLUCENT,
-                    Identifier.parse("frosty:pipeline/entity_translucent_no_depth")));
+                    Identifier.parse("revampes:pipeline/entity_translucent_no_depth")));
 
     private static RenderPipeline copyWithoutDepth(RenderPipeline source, Identifier location) {
         RenderPipeline.Builder builder = RenderPipeline.builder()

@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface ClientboundSetEntityMotionPacketAccessor {
     @Mutable
     @Accessor("movement")
-    void frosty$setMovement(Vec3 velocity);
+    void revampes$setMovement(Vec3 velocity);
 }

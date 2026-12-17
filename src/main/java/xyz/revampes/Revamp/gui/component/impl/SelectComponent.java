@@ -10,7 +10,7 @@ import xyz.revampes.Revamp.utility.RenderUtils;
 
 import java.awt.*;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public class SelectComponent extends Component {
     private static final float BOX_WIDTH = 88;

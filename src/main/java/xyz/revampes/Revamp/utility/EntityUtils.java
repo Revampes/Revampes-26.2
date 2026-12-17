@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.UUID;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 
 public class EntityUtils extends RemotePlayer {

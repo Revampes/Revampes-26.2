@@ -8,7 +8,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.gui.component.*;
 import xyz.revampes.Revamp.gui.component.impl.CategoryComponent;
 import xyz.revampes.Revamp.gui.component.impl.ColorComponent;
@@ -29,7 +29,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public class ClickGui extends Screen {
     private static final int EDIT_HUD_WIDTH = 62;
@@ -52,7 +52,7 @@ public class ClickGui extends Screen {
     private boolean searchFocused;
 
     public ClickGui() {
-        super(Component.literal("Frosty"));
+        super(Component.literal("Revampes"));
         instance = this;
         float screenWidth = mc.getWindow().getGuiScaledWidth();
         float screenHeight = mc.getWindow().getGuiScaledHeight();
@@ -202,7 +202,7 @@ public class ClickGui extends Screen {
         context.fill((int) (x + 118), (int) y, (int) (x + width), (int) (y + 44), rail);
         context.fill((int) (x + 118), (int) (y + 43), (int) (x + width), (int) (y + 44), border);
         context.fill((int) (x + 117), (int) y, (int) (x + 118), (int) (y + height), border);
-        context.text(this.font, "FROSTY", (int) (x + 138), (int) (y + 15), primary);
+        context.text(this.font, "REVAMPES", (int) (x + 138), (int) (y + 15), primary);
         context.text(this.font, "MODULES", (int) (x + 190), (int) (y + 62), muted);
 
         int searchX = (int) (x + width - 238);

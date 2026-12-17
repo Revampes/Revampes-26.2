@@ -13,14 +13,14 @@ import xyz.revampes.Revamp.modules.impl.other.MoveFix;
 import xyz.revampes.Revamp.utility.DirectionalInput;
 import xyz.revampes.Revamp.utility.Rotations;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 @Mixin(KeyboardInput.class)
 public abstract class KeyboardInputMixin extends ClientInputMixin {
     @Shadow @Final private Options options;
 
     @Unique
-    private DirectionalInput frosty$getCorrectedInput() {
+    private DirectionalInput revampes$getCorrectedInput() {
         if (MoveFix.shouldApply() &&  mc.player != null) {
             Rotations.updateServerRotation();
 
@@ -52,7 +52,7 @@ public abstract class KeyboardInputMixin extends ClientInputMixin {
             return original;
         }
 
-        DirectionalInput corrected = frosty$getCorrectedInput();
+        DirectionalInput corrected = revampes$getCorrectedInput();
 
         return new Input(
                 corrected.isForwards(),

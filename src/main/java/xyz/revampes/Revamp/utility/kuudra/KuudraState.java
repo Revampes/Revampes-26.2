@@ -1,7 +1,7 @@
 package xyz.revampes.Revamp.utility.kuudra;
 
 import net.minecraft.client.Minecraft;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.kuudra.KuudraPhaseChangeEvent;
 import xyz.revampes.Revamp.events.impl.kuudra.KuudraRunEndEvent;
 import xyz.revampes.Revamp.utility.LocationUtils;
@@ -124,7 +124,7 @@ public final class KuudraState {
             phaseStartedAtMs = System.currentTimeMillis();
         }
 
-        Frosty.EVENT_BUS.post(new KuudraPhaseChangeEvent(previous, phase));
+        Revampes.EVENT_BUS.post(new KuudraPhaseChangeEvent(previous, phase));
 
         if (phase == KuudraPhase.COMPLETED) {
             endRun(KuudraRunEndEvent.EndReason.COMPLETED);
@@ -239,8 +239,8 @@ public final class KuudraState {
         KuudraLocationUtil.invalidateCache();
         SupplyState.get().reset();
 
-        Frosty.EVENT_BUS.post(new KuudraPhaseChangeEvent(previous, KuudraPhase.NONE));
-        Frosty.EVENT_BUS.post(new KuudraRunEndEvent(reason, runTier, totalDuration, Map.copyOf(phaseDurations)));
+        Revampes.EVENT_BUS.post(new KuudraPhaseChangeEvent(previous, KuudraPhase.NONE));
+        Revampes.EVENT_BUS.post(new KuudraRunEndEvent(reason, runTier, totalDuration, Map.copyOf(phaseDurations)));
 
         phaseDurations.clear();
     }

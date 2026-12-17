@@ -28,7 +28,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 final class CommissionRouteNavigator {
-    private static final String GRAPH_RESOURCE = "/assets/frosty/commission/Commission Macro.json";
+    private static final String GRAPH_RESOURCE = "/assets/revampes/commission/Commission Macro.json";
     private final Minecraft mc = Minecraft.getInstance();
     private final CommissionVeinPathfinder pathfinder = new CommissionVeinPathfinder();
     private final Map<RoutePoint, Set<RoutePoint>> graph = new HashMap<>();

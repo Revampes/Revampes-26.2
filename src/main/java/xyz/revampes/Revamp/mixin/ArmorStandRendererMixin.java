@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.ArmorStandRenderEvent;
 
 @Mixin(ArmorStandRenderer.class)
@@ -20,14 +20,14 @@ public abstract class ArmorStandRendererMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void frosty$onRenderArmorStand(
+    private void revampes$onRenderArmorStand(
             ArmorStandRenderState renderState,
             PoseStack matrixStack,
             SubmitNodeCollector queue,
             CameraRenderState camera,
             CallbackInfo ci
     ) {
-        if (Frosty.EVENT_BUS.post(new ArmorStandRenderEvent(renderState, matrixStack, queue, camera)).isCancelled()) {
+        if (Revampes.EVENT_BUS.post(new ArmorStandRenderEvent(renderState, matrixStack, queue, camera)).isCancelled()) {
             ci.cancel();
         }
     }

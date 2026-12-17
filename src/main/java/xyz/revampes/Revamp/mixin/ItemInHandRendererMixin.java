@@ -41,7 +41,7 @@ public abstract class ItemInHandRendererMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void frosty$renderBlockingSword(
+    private void revampes$renderBlockingSword(
             AbstractClientPlayer player,
             float frameInterp,
             float xRot,
@@ -60,8 +60,8 @@ public abstract class ItemInHandRendererMixin {
         boolean rightArm = arm == HumanoidArm.RIGHT;
 
         poseStack.pushPose();
-        ((ItemInHandRendererAccessor) this).frosty$applyItemArmTransform(poseStack, arm, inverseArmHeight);
-        ((ItemInHandRendererAccessor) this).frosty$applyItemArmAttackTransform(poseStack, arm, attack);
+        ((ItemInHandRendererAccessor) this).revampes$applyItemArmTransform(poseStack, arm, inverseArmHeight);
+        ((ItemInHandRendererAccessor) this).revampes$applyItemArmAttackTransform(poseStack, arm, attack);
         BlockAnimationUtils.applyFirstPersonBlockTransform(poseStack, arm);
         ((ItemInHandRenderer) (Object) this).renderItem(
                 player,

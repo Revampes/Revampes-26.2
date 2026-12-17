@@ -41,7 +41,7 @@ import java.lang.Math;
 import java.nio.ByteBuffer;
 import java.util.*;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public class RenderUtils {
 
@@ -60,7 +60,7 @@ public class RenderUtils {
     static void ensureWhiteTexture() {
         if (whiteTexture != null) return;
 
-        whiteTexture = RenderSystem.getDevice().createTexture("frosty_white",
+        whiteTexture = RenderSystem.getDevice().createTexture("revampes_white",
                 GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_COPY_DST,
                 GpuFormat.RGBA8_UNORM, 1, 1, 1, 1);
 
@@ -90,7 +90,7 @@ public class RenderUtils {
         int size = vertData.remaining();
 
         GpuBuffer gpuBuf = RenderSystem.getDevice().createBuffer(
-                () -> "frosty_transient",
+                () -> "revampes_transient",
                 GpuBuffer.USAGE_VERTEX | GpuBuffer.USAGE_COPY_DST,
                 size);
 
@@ -106,7 +106,7 @@ public class RenderUtils {
         var target = mc.gameRenderer.mainRenderTarget();
 
         try (RenderPass pass = encoder.createRenderPass(
-                () -> "frosty_draw",
+                () -> "revampes_draw",
                 target.getColorTextureView(),
                 Optional.empty(),
                 target.getDepthTextureView(),

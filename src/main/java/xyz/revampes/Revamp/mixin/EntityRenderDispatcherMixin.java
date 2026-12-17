@@ -25,7 +25,7 @@ public abstract class EntityRenderDispatcherMixin {
 
     @Inject(method = "submit", at = @At("HEAD"), cancellable = true)
     private <S extends EntityRenderState> void render(S renderState, CameraRenderState cameraRenderState, double d, double e, double f, PoseStack matrixStack, SubmitNodeCollector orderedRenderCommandQueue, CallbackInfo info) {
-        var entity = ((IEntityRenderState) renderState).frosty$getEntity();
+        var entity = ((IEntityRenderState) renderState).revampes$getEntity();
 
         if (entity instanceof EntityUtils player && player.hideWhenInsideCamera) {
             int cX = Mth.floor(this.camera.position().x);
@@ -41,7 +41,7 @@ public abstract class EntityRenderDispatcherMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;createRenderState(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;")
     )
     private <E extends Entity> EntityRenderState getAndUpdateRenderState$setEntity(EntityRenderState state, E entity, float tickProgress) {
-        ((IEntityRenderState) state).frosty$setEntity(entity);
+        ((IEntityRenderState) state).revampes$setEntity(entity);
         return state;
     }
 

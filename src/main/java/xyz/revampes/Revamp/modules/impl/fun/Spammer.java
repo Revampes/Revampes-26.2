@@ -25,7 +25,7 @@ public class Spammer extends Module {
     public Spammer() {
         super("Spammer", "刷屏", category.Fun);
 
-        this.registerSetting(message1 = new InputSetting("Message 1", "消息 1", 25, "Frosty - Free 26.x Skyblock Client", "/p xxx"));
+        this.registerSetting(message1 = new InputSetting("Message 1", "消息 1", 25, "Revampes - Free 26.x Skyblock Client", "/p xxx"));
         this.registerSetting(messageTwo = new ButtonSetting("Message two", "消息循环", false));
         this.registerSetting(message2 = new InputSetting("Message 2", "消息 2", 5, "", "/p disband"));
         this.registerSetting(delay = new SliderSetting("Delay", "ms", 3000, 100, 10000, 100, "消息延迟"));

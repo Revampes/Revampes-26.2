@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.*;
 import xyz.revampes.Revamp.interfaces.ICameraOverriddenEntity;
 import xyz.revampes.Revamp.modules.impl.render.FreeLook;
@@ -57,43 +57,43 @@ public abstract class LocalPlayerMixin extends net.minecraft.client.player.Abstr
 
     @Inject(method = "sendPosition", at = @At("HEAD"))
     private void hookPreSendMovementPackets(CallbackInfo ci) {
-        Frosty.EVENT_BUS.post(PreSendMovementPacketsEvent.get());
+        Revampes.EVENT_BUS.post(PreSendMovementPacketsEvent.get());
 
         PreMotionEvent preMotionEvent = new PreMotionEvent(
                 this.getX(), this.getY(), this.getZ(),
                 this.getYRot(), this.getXRot(),
                 this.onGround(), this.isSprinting(), this.isCrouching()
         );
-        Frosty.EVENT_BUS.post(preMotionEvent);
+        Revampes.EVENT_BUS.post(preMotionEvent);
     }
 
     @Inject(method = "sendPosition", at = @At("TAIL"))
     private void hookPostSendMovementPackets(CallbackInfo ci) {
-        Frosty.EVENT_BUS.post(PostSendMovementPacketsEvent.get());
+        Revampes.EVENT_BUS.post(PostSendMovementPacketsEvent.get());
     }
 
     @Inject(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/ClientInput;tick()V", shift = At.Shift.AFTER))
     private void hookSprintInput(CallbackInfo ci) {
         var event = new SprintEvent(new DirectionalInput(this.input.keyPresses), this.input.hasForwardImpulse(), SprintEvent.Source.INPUT);
-        Frosty.EVENT_BUS.post(event);
+        Revampes.EVENT_BUS.post(event);
     }
 
     @ModifyExpressionValue(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;canStartSprinting()Z"))
     private boolean modifyCanSprint(boolean original) {
         var event = new SprintEvent(new DirectionalInput(this.input.keyPresses), original, SprintEvent.Source.MOVEMENT_TICK);
-        Frosty.EVENT_BUS.post(event);
+        Revampes.EVENT_BUS.post(event);
         return event.getSprint();
     }
 
     @ModifyExpressionValue(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;shouldStopRunSprinting()Z"))
     private boolean hookSprintStop(boolean original) {
         var event = new SprintEvent(new DirectionalInput(this.input.keyPresses), !original, SprintEvent.Source.MOVEMENT_TICK);
-        Frosty.EVENT_BUS.post(event);
+        Revampes.EVENT_BUS.post(event);
         return !event.getSprint();
     }
 
-    @Override @Unique public float frosty$getCameraPitch() { return this.cameraPitch; }
-    @Override @Unique public float frosty$getCameraYaw() { return this.cameraYaw; }
-    @Override @Unique public void frosty$setCameraPitch(float pitch) { this.cameraPitch = pitch; }
-    @Override @Unique public void frosty$setCameraYaw(float yaw) { this.cameraYaw = yaw; }
+    @Override @Unique public float revampes$getCameraPitch() { return this.cameraPitch; }
+    @Override @Unique public float revampes$getCameraYaw() { return this.cameraYaw; }
+    @Override @Unique public void revampes$setCameraPitch(float pitch) { this.cameraPitch = pitch; }
+    @Override @Unique public void revampes$setCameraYaw(float yaw) { this.cameraYaw = yaw; }
 }

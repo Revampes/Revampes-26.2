@@ -26,14 +26,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.Render3DEvent;
 import xyz.revampes.Revamp.events.impl.RenderAfterWorldEvent;
 import xyz.revampes.Revamp.gui.GlassRenderer;
 import xyz.revampes.Revamp.modules.ModuleManager;
 import xyz.revampes.Revamp.utility.Utils;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
@@ -64,16 +64,16 @@ public abstract class GameRendererMixin {
 
     @Inject(method = "renderLevel", at = @At("TAIL"))
     private void onRenderAfterWorld(CallbackInfo info) {
-        Frosty.EVENT_BUS.post(RenderAfterWorldEvent.get());
+        Revampes.EVENT_BUS.post(RenderAfterWorldEvent.get());
     }
 
     @Inject(method = "extract", at = @At("HEAD"))
-    private void frosty$beginGlassFrame(DeltaTracker deltaTracker, boolean tick, CallbackInfo info) {
+    private void revampes$beginGlassFrame(DeltaTracker deltaTracker, boolean tick, CallbackInfo info) {
         GlassRenderer.beginFrame();
     }
 
     @Inject(method = "processBlurEffect", at = @At("HEAD"), cancellable = true)
-    private void frosty$renderGlass(CallbackInfo info) {
+    private void revampes$renderGlass(CallbackInfo info) {
         if (GlassRenderer.render(this.minecraft)) {
             info.cancel();
         }

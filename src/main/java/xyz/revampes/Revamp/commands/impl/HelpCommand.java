@@ -5,7 +5,7 @@ import xyz.revampes.Revamp.commands.Command;
 import xyz.revampes.Revamp.commands.CommandManager;
 import xyz.revampes.Revamp.utility.Utils;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public class HelpCommand extends Command {
     public HelpCommand() {

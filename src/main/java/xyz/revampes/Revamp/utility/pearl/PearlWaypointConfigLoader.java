@@ -8,7 +8,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.phys.Vec3;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 
 import java.awt.Color;
 import java.io.Reader;
@@ -21,7 +21,7 @@ import java.util.List;
 
 /**
  * Ported from IQAddons (net.iqaddons.mod.config.loader.PearlWaypointConfigLoader).
- * Editable pearl waypoints live in {@code config/frosty/new_pearl_waypoints.json};
+ * Editable pearl waypoints live in {@code config/revampes/new_pearl_waypoints.json};
  * the legacy {@code pearl_waypoints.json} is ignored by the reworked system.
  * When the file is missing or malformed the built-in defaults are regenerated.
  */
@@ -30,7 +30,7 @@ public final class PearlWaypointConfigLoader {
     private static final PearlWaypointConfigLoader INSTANCE = new PearlWaypointConfigLoader();
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final int CONFIG_SCHEMA_VERSION = 3;
-    private static final Path CONFIG_DIR = FabricLoader.getInstance().getConfigDir().resolve("frosty");
+    private static final Path CONFIG_DIR = FabricLoader.getInstance().getConfigDir().resolve("revampes");
     private static final Path CONFIG_FILE = CONFIG_DIR.resolve("new_pearl_waypoints.json");
 
     private volatile List<WaypointArea> cached = List.of();
@@ -50,12 +50,12 @@ public final class PearlWaypointConfigLoader {
                 return cached;
             }
         } catch (Exception e) {
-            Frosty.LOGGER.warn("[Pearl] failed to load editable Pearl Waypoints, using built-in defaults", e);
+            Revampes.LOGGER.warn("[Pearl] failed to load editable Pearl Waypoints, using built-in defaults", e);
             cached = BuiltInPearlWaypoints.getDefaultAreas();
             try {
                 save(cached);
             } catch (Exception saveException) {
-                Frosty.LOGGER.warn("[Pearl] failed to regenerate editable Pearl Waypoints defaults", saveException);
+                Revampes.LOGGER.warn("[Pearl] failed to regenerate editable Pearl Waypoints defaults", saveException);
             }
             return cached;
         }
@@ -78,7 +78,7 @@ public final class PearlWaypointConfigLoader {
         try (Reader reader = Files.newBufferedReader(CONFIG_FILE, StandardCharsets.UTF_8)) {
             JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
             if (!root.has("schemaVersion") || root.get("schemaVersion").getAsInt() < CONFIG_SCHEMA_VERSION) {
-                Frosty.LOGGER.info("[Pearl] waypoint config schema is older than bundled defaults; keeping player edits");
+                Revampes.LOGGER.info("[Pearl] waypoint config schema is older than bundled defaults; keeping player edits");
             }
         }
     }

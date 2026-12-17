@@ -7,7 +7,7 @@ import xyz.revampes.Revamp.modules.impl.client.UI;
 import xyz.revampes.Revamp.settings.impl.ActionButtonSetting;
 import xyz.revampes.Revamp.utility.RenderUtils;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public class ActionButtonComponent extends Component {
     private final ActionButtonSetting setting;

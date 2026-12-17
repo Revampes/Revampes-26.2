@@ -4,19 +4,19 @@ import net.minecraft.client.KeyMapping;
 
 public interface IKeyMapping {
 
-    public default boolean frosty$isActuallyDown()
+    public default boolean revampes$isActuallyDown()
     {
-        return frosty$isActuallyDown();
+        return revampes$isActuallyDown();
     }
 
-    public default void frosty$resetPressedState()
+    public default void revampes$resetPressedState()
     {
-        frosty$resetPressedState();
+        revampes$resetPressedState();
     }
 
-    public default void frosty$simulatePress(boolean pressed)
+    public default void revampes$simulatePress(boolean pressed)
     {
-        frosty$simulatePress(pressed);
+        revampes$simulatePress(pressed);
     }
 
     public default void setDown(boolean down)

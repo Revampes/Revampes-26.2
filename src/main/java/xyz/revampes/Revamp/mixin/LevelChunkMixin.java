@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.BlockUpdateEvent;
 
 @Mixin(LevelChunk.class)
@@ -21,6 +21,6 @@ public abstract class LevelChunkMixin {
 
     @Inject(method = "setBlockState", at = @At("TAIL"))
     private void onSetBlockState(BlockPos pos, BlockState state, int flags, CallbackInfoReturnable<BlockState> info) {
-        if (level.isClientSide()) Frosty.EVENT_BUS.post(BlockUpdateEvent.get(pos, info.getReturnValue(), state));
+        if (level.isClientSide()) Revampes.EVENT_BUS.post(BlockUpdateEvent.get(pos, info.getReturnValue(), state));
     }
 }

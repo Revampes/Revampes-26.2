@@ -26,22 +26,22 @@ import xyz.revampes.Revamp.utility.dungeon.terminal.TerminalManager;
 public abstract class ClientPacketListenerMixin {
 
     @Inject(method = "handleContainerSetSlot", at = @At("TAIL"))
-    private void frosty$onContainerSetSlot(ClientboundContainerSetSlotPacket packet, CallbackInfo ci) {
+    private void revampes$onContainerSetSlot(ClientboundContainerSetSlotPacket packet, CallbackInfo ci) {
         TerminalManager.onContainerUpdate(packet.getContainerId());
     }
 
     @Inject(method = "handleContainerContent", at = @At("TAIL"))
-    private void frosty$onContainerContent(ClientboundContainerSetContentPacket packet, CallbackInfo ci) {
+    private void revampes$onContainerContent(ClientboundContainerSetContentPacket packet, CallbackInfo ci) {
         TerminalManager.onContainerUpdate(packet.containerId());
     }
 
     @Inject(method = "handleMapItemData", at = @At("TAIL"))
-    private void frosty$onMapItemData(ClientboundMapItemDataPacket packet, CallbackInfo ci) {
+    private void revampes$onMapItemData(ClientboundMapItemDataPacket packet, CallbackInfo ci) {
         DungeonMapScanner.onMapPacket(packet);
     }
 
     @Inject(method = "setActionBarText", at = @At("TAIL"))
-    private void frosty$onActionBarText(ClientboundSetActionBarTextPacket packet, CallbackInfo ci) {
+    private void revampes$onActionBarText(ClientboundSetActionBarTextPacket packet, CallbackInfo ci) {
         DungeonTracker.onActionBar(packet.text().getString());
     }
 }

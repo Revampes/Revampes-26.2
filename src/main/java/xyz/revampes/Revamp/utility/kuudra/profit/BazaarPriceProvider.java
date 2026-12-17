@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 
 import java.io.IOException;
 import java.net.URI;
@@ -67,7 +67,7 @@ public class BazaarPriceProvider implements PriceProvider {
 
             ready.set(true);
         } catch (Exception e) {
-            Frosty.LOGGER.warn("Failed refreshing bazaar prices", e);
+            Revampes.LOGGER.warn("Failed refreshing bazaar prices", e);
         }
     }
 

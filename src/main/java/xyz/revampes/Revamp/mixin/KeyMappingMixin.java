@@ -12,10 +12,10 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonInfo;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.interfaces.IKeyMapping;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 @Mixin(KeyMapping.class)
 public abstract class KeyMappingMixin implements IKeyMapping
@@ -26,7 +26,7 @@ public abstract class KeyMappingMixin implements IKeyMapping
     @Override
     @Unique
     @Deprecated
-    public boolean frosty$isActuallyDown()
+    public boolean revampes$isActuallyDown()
     {
         Window window = mc.getWindow();
         int code = key.getValue();
@@ -40,17 +40,17 @@ public abstract class KeyMappingMixin implements IKeyMapping
     @Override
     @Unique
     @Deprecated
-    public void frosty$resetPressedState()
+    public void revampes$resetPressedState()
     {
-        setDown(frosty$isActuallyDown());
+        setDown(revampes$isActuallyDown());
     }
 
     @Override
     @Unique
     @Deprecated
-    public void frosty$simulatePress(boolean pressed)
+    public void revampes$simulatePress(boolean pressed)
     {
-        Minecraft mc = Frosty.mc;
+        Minecraft mc = Revampes.mc;
         Window window = mc.getWindow();
         int action = pressed ? 1 : 0;
 

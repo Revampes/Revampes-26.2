@@ -7,7 +7,7 @@ import xyz.revampes.Revamp.modules.impl.client.UI;
 
 import java.awt.Color;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public class LabelComponent extends Component {
 

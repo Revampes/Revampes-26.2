@@ -16,14 +16,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.BreakBlockEvent;
 import xyz.revampes.Revamp.events.impl.ItemUseEvent;
 import xyz.revampes.Revamp.events.impl.StartBreakingBlockEvent;
 import xyz.revampes.Revamp.modules.ModuleManager;
 import xyz.revampes.Revamp.utility.Utils;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 @Mixin(MultiPlayerGameMode.class)
 public abstract class MultiPlayerGameModeMixin {
@@ -31,7 +31,7 @@ public abstract class MultiPlayerGameModeMixin {
     @Inject(method = "useItem", at = @At("HEAD"), cancellable = true)
     private void onUseItem(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         ItemStack stack = player.getItemInHand(hand);
-        if (Frosty.EVENT_BUS.post(new ItemUseEvent(hand, stack.copy())).isCancelled()) {
+        if (Revampes.EVENT_BUS.post(new ItemUseEvent(hand, stack.copy())).isCancelled()) {
             cir.cancel();
         }
     }
@@ -39,7 +39,7 @@ public abstract class MultiPlayerGameModeMixin {
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
     private void onInteractBlock(LocalPlayer player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
         ItemStack useStack = player.getActiveItem();
-        if (Frosty.EVENT_BUS.post(new ItemUseEvent(hand, useStack.copy())).isCancelled()) {
+        if (Revampes.EVENT_BUS.post(new ItemUseEvent(hand, useStack.copy())).isCancelled()) {
             cir.cancel();
             return;
         }
@@ -61,14 +61,14 @@ public abstract class MultiPlayerGameModeMixin {
 
     @Inject(method = "startDestroyBlock", at = @At("HEAD"), cancellable = true)
     private void onAttackBlock(BlockPos pos, Direction direction, CallbackInfoReturnable<Boolean> cir) {
-        if (Frosty.EVENT_BUS.post(StartBreakingBlockEvent.get(pos, direction)).isCancelled()) {
+        if (Revampes.EVENT_BUS.post(StartBreakingBlockEvent.get(pos, direction)).isCancelled()) {
             cir.cancel();
         }
     }
 
     @Inject(method = "destroyBlock", at = @At("HEAD"), cancellable = true)
     private void onBreakBlock(BlockPos blockPos, CallbackInfoReturnable<Boolean> cir) {
-        if (Frosty.EVENT_BUS.post(BreakBlockEvent.get(blockPos)).isCancelled()) {
+        if (Revampes.EVENT_BUS.post(BreakBlockEvent.get(blockPos)).isCancelled()) {
             cir.setReturnValue(false);
         }
     }

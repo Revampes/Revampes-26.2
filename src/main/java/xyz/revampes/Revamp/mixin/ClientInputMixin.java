@@ -24,12 +24,12 @@ public abstract class ClientInputMixin implements IInput {
     protected Input untransformed = Input.EMPTY;
 
     @Override
-    public Input frosty$getInitial() {
+    public Input revampes$getInitial() {
         return initial;
     }
 
     @Override
-    public Input frosty$getUntransformed() {
+    public Input revampes$getUntransformed() {
         return untransformed;
     }
 

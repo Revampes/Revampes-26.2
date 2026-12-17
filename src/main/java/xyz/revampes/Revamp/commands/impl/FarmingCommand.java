@@ -10,7 +10,7 @@ import xyz.revampes.Revamp.utility.Utils;
 
 import java.util.List;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public class FarmingCommand extends Command {
 

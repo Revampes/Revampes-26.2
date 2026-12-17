@@ -22,17 +22,17 @@ import java.util.concurrent.CompletableFuture;
 @Mixin(Minecraft.class)
 public interface MinecraftAccessor {
     @Accessor("missTime")
-    int frosty$getMissTime();
+    int revampes$getMissTime();
 
     @Accessor("missTime")
-    void frosty$setMissTime(int attackCooldown);
+    void revampes$setMissTime(int attackCooldown);
 
     @Invoker("startAttack")
-    boolean frosty$leftClick();
+    boolean revampes$leftClick();
 
     @Accessor("rightClickDelay")
-    int frosty$getRightClickDelay();
+    int revampes$getRightClickDelay();
 
     @Accessor("rightClickDelay")
-    void frosty$setRightClickDelay(int itemUseCooldown);
+    void revampes$setRightClickDelay(int itemUseCooldown);
 }

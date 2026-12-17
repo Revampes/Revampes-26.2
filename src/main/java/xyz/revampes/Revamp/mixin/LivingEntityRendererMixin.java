@@ -24,7 +24,7 @@ import xyz.revampes.Revamp.interfaces.IEntityRenderState;
 import xyz.revampes.Revamp.modules.ModuleManager;
 import xyz.revampes.Revamp.modules.impl.other.AntiBot;
 import xyz.revampes.Revamp.utility.RenderLayers;
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 import static xyz.revampes.Revamp.modules.impl.render.PlayerESP.chams;
 
 @Mixin(LivingEntityRenderer.class)
@@ -39,27 +39,27 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, S extend
 
     @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("HEAD"), cancellable = true)
     private void render$Head(S state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera, CallbackInfo ci) {
-        Entity entity = ((IEntityRenderState) state).frosty$getEntity();
+        Entity entity = ((IEntityRenderState) state).revampes$getEntity();
         if (!(entity instanceof LivingEntity livingEntity)) return;
     }
 
     @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("TAIL"))
     private void render$Tail(S state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera, CallbackInfo ci) {
-        Entity entity = ((IEntityRenderState) state).frosty$getEntity();
+        Entity entity = ((IEntityRenderState) state).revampes$getEntity();
         if (!(entity instanceof LivingEntity livingEntity)) return;
     }
 
     @ModifyReturnValue(method = "getRenderType", at = @At("RETURN"))
-    private RenderType frosty$chamsRenderType(RenderType original, S state, boolean visible, boolean translucent, boolean glowing) {
-        Entity entity = ((IEntityRenderState) state).frosty$getEntity();
-        if (frosty$shouldRenderPlayerChams(entity)) {
+    private RenderType revampes$chamsRenderType(RenderType original, S state, boolean visible, boolean translucent, boolean glowing) {
+        Entity entity = ((IEntityRenderState) state).revampes$getEntity();
+        if (revampes$shouldRenderPlayerChams(entity)) {
             return RenderLayers.entityTranslucentNoDepth(getTextureLocation(state));
         }
         return original;
     }
 
     @Unique
-    private boolean frosty$shouldRenderPlayerChams(Entity entity) {
+    private boolean revampes$shouldRenderPlayerChams(Entity entity) {
         return entity instanceof Player && entity != mc.player && ModuleManager.playerESP.isEnabled() && chams.isToggled() && (!ModuleManager.antiBot.isEnabled() || !AntiBot.isBot((Player) entity));
     }
 }

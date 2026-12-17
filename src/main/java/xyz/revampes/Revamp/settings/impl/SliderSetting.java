@@ -1,6 +1,6 @@
 package xyz.revampes.Revamp.settings.impl;
 
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.SettingUpdateEvent;
 import xyz.revampes.Revamp.modules.impl.client.UI;
 import xyz.revampes.Revamp.settings.Setting;
@@ -115,7 +115,7 @@ public class SliderSetting extends Setting {
 
     public void setInput(double input) {
         this.value = Math.max(min, Math.min(max, input));
-        Frosty.EVENT_BUS.post(new SettingUpdateEvent());
+        Revampes.EVENT_BUS.post(new SettingUpdateEvent());
     }
 
     public double getInputMin() {
@@ -124,7 +124,7 @@ public class SliderSetting extends Setting {
 
     public void setInputMin(double input) {
         this.valueMin = Math.max(min, Math.min(valueMax, input));
-        Frosty.EVENT_BUS.post(new SettingUpdateEvent());
+        Revampes.EVENT_BUS.post(new SettingUpdateEvent());
     }
 
     public double getInputMax() {
@@ -133,7 +133,7 @@ public class SliderSetting extends Setting {
 
     public void setInputMax(double input) {
         this.valueMax = Math.max(valueMin, Math.min(max, input));
-        Frosty.EVENT_BUS.post(new SettingUpdateEvent());
+        Revampes.EVENT_BUS.post(new SettingUpdateEvent());
     }
 
     public static double roundToInterval(double v, int p) {

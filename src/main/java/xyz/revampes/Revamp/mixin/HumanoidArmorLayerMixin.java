@@ -14,13 +14,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xyz.revampes.Revamp.interfaces.IEntityRenderState;
 import xyz.revampes.Revamp.modules.ModuleManager;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 @Mixin(HumanoidArmorLayer.class)
 public abstract class HumanoidArmorLayerMixin<S extends HumanoidRenderState, M extends HumanoidModel<S>, A extends HumanoidModel<S>> {
     @Inject(method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/HumanoidRenderState;FF)V", at = @At("HEAD"), cancellable = true)
     private void onRender(PoseStack matrixStack, SubmitNodeCollector orderedRenderCommandQueue, int i, S bipedEntityRenderState, float f, float g, CallbackInfo ci) {
-        Entity entity = ((IEntityRenderState) bipedEntityRenderState).frosty$getEntity();
+        Entity entity = ((IEntityRenderState) bipedEntityRenderState).revampes$getEntity();
         if (bipedEntityRenderState instanceof AvatarRenderState && ModuleManager.armorHider.isEnabled()) {
             if (ModuleManager.armorHider.selfOnly.isToggled() && entity != mc.player) {
                 return;

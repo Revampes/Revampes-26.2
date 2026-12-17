@@ -14,13 +14,13 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.StrafeEvent;
 import xyz.revampes.Revamp.interfaces.ICameraOverriddenEntity;
 import xyz.revampes.Revamp.modules.ModuleManager;
 import xyz.revampes.Revamp.modules.impl.render.FreeLook;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 import static xyz.revampes.Revamp.modules.ModuleManager.freeLook;
 
 @Mixin(Entity.class)
@@ -56,7 +56,7 @@ public abstract class EntityMixin implements ICameraOverriddenEntity {
         }
 
         StrafeEvent strafeEvent = new StrafeEvent(input, speed, this.getYRot());
-        Frosty.EVENT_BUS.post(strafeEvent);
+        Revampes.EVENT_BUS.post(strafeEvent);
 
         if (strafeEvent.getYaw() != this.getYRot()) {
             return Entity.getInputVector(strafeEvent.getInput(), strafeEvent.getFriction(), strafeEvent.getYaw());
@@ -79,25 +79,25 @@ public abstract class EntityMixin implements ICameraOverriddenEntity {
 
     @Override
     @Unique
-    public float frosty$getCameraPitch() {
+    public float revampes$getCameraPitch() {
         return this.cameraPitch;
     }
 
     @Override
     @Unique
-    public float frosty$getCameraYaw() {
+    public float revampes$getCameraYaw() {
         return this.cameraYaw;
     }
 
     @Override
     @Unique
-    public void frosty$setCameraPitch(float pitch) {
+    public void revampes$setCameraPitch(float pitch) {
         this.cameraPitch = pitch;
     }
 
     @Override
     @Unique
-    public void frosty$setCameraYaw(float yaw) {
+    public void revampes$setCameraYaw(float yaw) {
         this.cameraYaw = yaw;
     }
 }

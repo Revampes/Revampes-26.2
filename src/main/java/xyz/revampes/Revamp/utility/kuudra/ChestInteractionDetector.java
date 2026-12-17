@@ -4,7 +4,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.ReceiveMessageEvent;
 import xyz.revampes.Revamp.events.impl.ScreenClickEvent;
 import xyz.revampes.Revamp.events.impl.kuudra.KuudraChestOpenEvent;
@@ -59,13 +59,13 @@ public final class ChestInteractionDetector {
 
         if (slot.index == REROLL_SLOT && !state.rerolled && ChestProfitUtil.canUseReroll(slot.getItem(), "rerolled this chest")) {
             state.rerolled = true;
-            Frosty.EVENT_BUS.post(new KuudraChestRerollEvent(windowId, KuudraChestRerollEvent.RerollType.ITEMS));
+            Revampes.EVENT_BUS.post(new KuudraChestRerollEvent(windowId, KuudraChestRerollEvent.RerollType.ITEMS));
             return;
         }
 
         if (slot.index == SHARD_REROLL_SLOT && !state.shardRerolled && ChestProfitUtil.canUseReroll(slot.getItem(), "rerolled this shard")) {
             state.shardRerolled = true;
-            Frosty.EVENT_BUS.post(new KuudraChestRerollEvent(windowId, KuudraChestRerollEvent.RerollType.SHARD));
+            Revampes.EVENT_BUS.post(new KuudraChestRerollEvent(windowId, KuudraChestRerollEvent.RerollType.SHARD));
             return;
         }
 
@@ -92,7 +92,7 @@ public final class ChestInteractionDetector {
                     PendingChestOpen pendingOpen = state.pendingOpens.pollFirst();
                     if (pendingOpen == null) return;
 
-                    Frosty.EVENT_BUS.post(new KuudraChestOpenEvent(
+                    Revampes.EVENT_BUS.post(new KuudraChestOpenEvent(
                             pendingOpen.windowId(),
                             pendingOpen.title(),
                             pendingOpen.slots(),

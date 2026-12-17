@@ -10,7 +10,7 @@ import org.joml.Matrix3x2fStack;
  *
  * <p>{@code GuiGraphics} cannot draw a path, and building a circle out of axis aligned rectangles
  * is what makes the old radial menus look like staircases. Instead one 72 degree segment is
- * pre rendered into {@code frosty:dungeons/ui/leap_arc.png} (linear filtered and clamped through
+ * pre rendered into {@code revampes:dungeons/ui/leap_arc.png} (linear filtered and clamped through
  * its {@code .png.mcmeta}) and blitted five times, each rotated into place with the pose matrix.
  *
  * <p>The atlas holds two segments stacked vertically, each in a {@value #REGION}x{@value #REGION}
@@ -26,7 +26,7 @@ public final class RingArcs {
     public static final float SEGMENT_SPAN = (float) (0.4 * Math.PI);
 
     private static final Identifier ATLAS =
-            Identifier.fromNamespaceAndPath("frosty", "dungeons/ui/leap_arc.png");
+            Identifier.fromNamespaceAndPath("revampes", "dungeons/ui/leap_arc.png");
 
     private static final int ATLAS_WIDTH = REGION;
     private static final int ATLAS_HEIGHT = REGION * 2;

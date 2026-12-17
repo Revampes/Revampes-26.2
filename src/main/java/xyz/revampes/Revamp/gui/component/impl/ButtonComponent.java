@@ -9,7 +9,7 @@ import xyz.revampes.Revamp.utility.RenderUtils;
 
 import java.awt.*;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public class ButtonComponent extends Component {
     private final ButtonSetting setting;

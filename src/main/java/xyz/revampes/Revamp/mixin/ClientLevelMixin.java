@@ -9,18 +9,18 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.EntityJoinEvent;
 import xyz.revampes.Revamp.events.impl.ParticleEvent;
 import xyz.revampes.Revamp.modules.ModuleManager;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 @Mixin(ClientLevel.class)
 public class ClientLevelMixin {
     @Inject(method = "addEntity", at = @At("HEAD"))
     private void onEntityJoin(Entity entity, CallbackInfo ci) {
-        Frosty.EVENT_BUS.post(new EntityJoinEvent(entity));
+        Revampes.EVENT_BUS.post(new EntityJoinEvent(entity));
     }
 
     @Inject(method = "addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V", at = @At("HEAD"), cancellable = true)
@@ -28,7 +28,7 @@ public class ClientLevelMixin {
                                double xSpeed, double ySpeed, double zSpeed, CallbackInfo ci) {
         if (ModuleManager.fireVeilOverlay == null || !ModuleManager.fireVeilOverlay.isEnabled()) return;
 
-        if (Frosty.EVENT_BUS.post(new ParticleEvent(type, x, y, z)).isCancelled()) {
+        if (Revampes.EVENT_BUS.post(new ParticleEvent(type, x, y, z)).isCancelled()) {
             ci.cancel();
         }
     }

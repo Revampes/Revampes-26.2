@@ -4,7 +4,7 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.protocol.game.ClientboundTabListPacket;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.ReceivePacketEvent;
 
 import java.util.Collection;
@@ -17,7 +17,7 @@ public class LocationUtils {
 
     public static void init() {
         if (!registered) {
-            Frosty.EVENT_BUS.subscribe(LocationUtils.class);
+            Revampes.EVENT_BUS.subscribe(LocationUtils.class);
             registered = true;
         }
     }

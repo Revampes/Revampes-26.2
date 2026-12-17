@@ -9,7 +9,7 @@ import xyz.revampes.Revamp.settings.impl.InputSetting;
 
 import java.awt.*;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public class InputComponent extends Component {
     private final InputSetting setting;

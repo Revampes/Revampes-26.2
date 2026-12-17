@@ -1,6 +1,6 @@
 package xyz.revampes.Revamp.utility.kuudra.profit;
 
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
@@ -15,7 +15,7 @@ public final class ItemPriceManager {
     private static final ItemPriceManager INSTANCE = new ItemPriceManager();
 
     private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor(r -> {
-        Thread thread = new Thread(r, "frosty-price-cache");
+        Thread thread = new Thread(r, "revampes-price-cache");
         thread.setDaemon(true);
         return thread;
     });
@@ -34,7 +34,7 @@ public final class ItemPriceManager {
             try {
                 updateAll();
             } catch (Exception e) {
-                Frosty.LOGGER.warn("Failed to update prices", e);
+                Revampes.LOGGER.warn("Failed to update prices", e);
             }
         }, 0, 5, TimeUnit.MINUTES);
     }

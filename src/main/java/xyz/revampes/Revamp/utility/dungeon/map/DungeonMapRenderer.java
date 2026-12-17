@@ -21,7 +21,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public final class DungeonMapRenderer {
 
@@ -48,7 +48,7 @@ public final class DungeonMapRenderer {
             "Quiz", "book_normal");
 
     private static final Identifier MARKER_ATLAS =
-            Identifier.fromNamespaceAndPath("frosty", "dungeons/map/marker_atlas.png");
+            Identifier.fromNamespaceAndPath("revampes", "dungeons/map/marker_atlas.png");
 
     private DungeonMapRenderer() {
     }
@@ -831,9 +831,9 @@ public final class DungeonMapRenderer {
     private static void blitIcon(GuiGraphicsExtractor ctx, String icon, int x, int y, int width, int height) {
         if (width <= 0 || height <= 0) return;
 
-        Identifier texture = Identifier.tryParse("frosty:dungeons/map/" + icon);
+        Identifier texture = Identifier.tryParse("revampes:dungeons/map/" + icon);
         if (texture == null || !textureAvailable(texture)) {
-            warnOnce("frosty:dungeons/map/" + icon);
+            warnOnce("revampes:dungeons/map/" + icon);
             return;
         }
 

@@ -10,7 +10,7 @@ import xyz.revampes.Revamp.utility.RenderUtils;
 
 import java.awt.Color;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 /**
  * Drag-and-drop layout editor for every registered {@link HudWidget}.

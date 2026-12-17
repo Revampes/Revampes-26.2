@@ -3,7 +3,7 @@ package xyz.revampes.Revamp.modules;
 import net.minecraft.client.Minecraft;
 import com.mojang.blaze3d.platform.InputConstants;
 import org.lwjgl.glfw.GLFW;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.SettingUpdateEvent;
 import xyz.revampes.Revamp.events.impl.MouseScrollEvent;
 import xyz.revampes.Revamp.settings.Setting;
@@ -140,7 +140,7 @@ public class Module {
         this.setEnabled(true);
         ModuleManager.organizedModules.add(this);
         if (!alwaysOn) {
-            Frosty.EVENT_BUS.subscribe(this);
+            Revampes.EVENT_BUS.subscribe(this);
         }
         this.onEnable();
     }
@@ -152,7 +152,7 @@ public class Module {
         this.setEnabled(false);
         ModuleManager.organizedModules.remove(this);
         if (!alwaysOn) {
-            Frosty.EVENT_BUS.unsubscribe(this);
+            Revampes.EVENT_BUS.unsubscribe(this);
         }
         this.onDisable();
     }
@@ -189,7 +189,7 @@ public class Module {
         } else {
             this.enable();
         }
-        Frosty.EVENT_BUS.post(new SettingUpdateEvent());
+        Revampes.EVENT_BUS.post(new SettingUpdateEvent());
     }
 
     public void onKeyBind() {
@@ -266,7 +266,7 @@ public class Module {
 
     public void setBind(int keybind) {
         this.keycode = keybind;
-        Frosty.EVENT_BUS.post(new SettingUpdateEvent());
+        Revampes.EVENT_BUS.post(new SettingUpdateEvent());
     }
 
     public static enum category {

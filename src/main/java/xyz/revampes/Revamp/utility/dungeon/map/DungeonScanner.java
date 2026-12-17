@@ -22,7 +22,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public final class DungeonScanner {
 
@@ -56,9 +56,9 @@ public final class DungeonScanner {
     }
 
     private static List<RoomData> loadRoomsData() {
-        try (InputStream stream = DungeonScanner.class.getResourceAsStream("/assets/frosty/dungeons/rooms.json")) {
+        try (InputStream stream = DungeonScanner.class.getResourceAsStream("/assets/revampes/dungeons/rooms.json")) {
             if (stream == null) {
-                System.err.println("Frosty: could not find dungeons/rooms.json");
+                System.err.println("Revampes: could not find dungeons/rooms.json");
                 return List.of();
             }
             RoomData[] data = new Gson().fromJson(
@@ -69,7 +69,7 @@ public final class DungeonScanner {
             }
             return List.of(data);
         } catch (Exception e) {
-            System.err.println("Frosty: failed to read dungeons/rooms.json: " + e.getMessage());
+            System.err.println("Revampes: failed to read dungeons/rooms.json: " + e.getMessage());
             return List.of();
         }
     }

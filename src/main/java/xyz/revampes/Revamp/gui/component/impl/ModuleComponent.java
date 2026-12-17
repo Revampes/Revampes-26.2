@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import java.awt.*;
-import static xyz.revampes.Revamp.Frosty.mc;
+import static xyz.revampes.Revamp.Revampes.mc;
 
 public class ModuleComponent extends Component {
     private final Module module;

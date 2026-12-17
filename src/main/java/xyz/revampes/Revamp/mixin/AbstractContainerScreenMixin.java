@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 import xyz.revampes.Revamp.events.impl.ContainerMouseClickEvent;
 import xyz.revampes.Revamp.events.impl.ContainerScreenRenderEvent;
 import xyz.revampes.Revamp.events.impl.Render2DEvent;
@@ -38,29 +38,29 @@ import xyz.revampes.Revamp.modules.impl.dungeon.LeapMenu;
 public abstract class AbstractContainerScreenMixin {
 
     @Unique
-    private static String frosty$lastLoggedSlotTitle = "";
+    private static String revampes$lastLoggedSlotTitle = "";
 
     @Unique
-    private boolean frosty$contentsScaled;
+    private boolean revampes$contentsScaled;
 
     @Inject(method = "extractSlot", at = @At("TAIL"))
-    private void frosty$onExtractSlot(GuiGraphicsExtractor context, Slot slot, int x, int y, CallbackInfo ci) {
+    private void revampes$onExtractSlot(GuiGraphicsExtractor context, Slot slot, int x, int y, CallbackInfo ci) {
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
 
         String title = screen.getTitle().getString();
-        if (!title.equals(frosty$lastLoggedSlotTitle)) {
-            frosty$lastLoggedSlotTitle = title;
-            Frosty.LOGGER.info("[Croesus/debug] extractSlot hook fired, screen title = '{}'", title);
+        if (!title.equals(revampes$lastLoggedSlotTitle)) {
+            revampes$lastLoggedSlotTitle = title;
+            Revampes.LOGGER.info("[Croesus/debug] extractSlot hook fired, screen title = '{}'", title);
         }
 
-        Frosty.EVENT_BUS.post(new ScreenDrawSlotEvent(screen, context, slot, x, y));
+        Revampes.EVENT_BUS.post(new ScreenDrawSlotEvent(screen, context, slot, x, y));
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void frosty$renderHudOverContainerScreen(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void revampes$renderHudOverContainerScreen(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
-        Frosty.EVENT_BUS.post(Render2DEvent.get(context, context.guiWidth(), context.guiHeight(), delta));
-        Frosty.EVENT_BUS.post(new ContainerScreenRenderEvent(screen, context, mouseX, mouseY, delta));
+        Revampes.EVENT_BUS.post(Render2DEvent.get(context, context.guiWidth(), context.guiHeight(), delta));
+        Revampes.EVENT_BUS.post(new ContainerScreenRenderEvent(screen, context, mouseX, mouseY, delta));
     }
 
     /**
@@ -69,8 +69,8 @@ public abstract class AbstractContainerScreenMixin {
      * itself is refreshed earlier, in {@code ScreenMixin}.
      */
     @Inject(method = "extractContents", at = @At("HEAD"), cancellable = true)
-    private void frosty$beforeExtractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        frosty$contentsScaled = false;
+    private void revampes$beforeExtractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        revampes$contentsScaled = false;
 
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
 
@@ -94,18 +94,18 @@ public abstract class AbstractContainerScreenMixin {
         Matrix3x2fStack pose = context.pose();
         pose.pushMatrix();
         pose.scale(scale, scale);
-        frosty$contentsScaled = true;
+        revampes$contentsScaled = true;
     }
 
     @Inject(method = "extractContents", at = @At("RETURN"))
-    private void frosty$afterExtractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        if (!frosty$contentsScaled) return;
-        frosty$contentsScaled = false;
+    private void revampes$afterExtractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        if (!revampes$contentsScaled) return;
+        revampes$contentsScaled = false;
         context.pose().popMatrix();
     }
 
     @Inject(method = "extractTooltip", at = @At("HEAD"), cancellable = true)
-    private void frosty$hideTooltips(GuiGraphicsExtractor context, int mouseX, int mouseY, CallbackInfo ci) {
+    private void revampes$hideTooltips(GuiGraphicsExtractor context, int mouseX, int mouseY, CallbackInfo ci) {
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
 
         BetterTerminal module = ModuleManager.betterTerminal;
@@ -121,9 +121,9 @@ public abstract class AbstractContainerScreenMixin {
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
-    private void frosty$onMouseClicked(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
+    private void revampes$onMouseClicked(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
-        ContainerMouseClickEvent clickEvent = Frosty.EVENT_BUS.post(
+        ContainerMouseClickEvent clickEvent = Revampes.EVENT_BUS.post(
                 new ContainerMouseClickEvent(screen, event.x(), event.y(), event.button())
         );
         if (clickEvent.isCancelled()) {
@@ -132,17 +132,17 @@ public abstract class AbstractContainerScreenMixin {
     }
 
     @Inject(method = "slotClicked", at = @At("HEAD"))
-    private void frosty$onSlotClicked(Slot slot, int slotId, int button, ContainerInput containerInput, CallbackInfo ci) {
+    private void revampes$onSlotClicked(Slot slot, int slotId, int button, ContainerInput containerInput, CallbackInfo ci) {
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
         if (slot != null) {
-            Frosty.EVENT_BUS.post(new ScreenClickEvent(screen, slot));
+            Revampes.EVENT_BUS.post(new ScreenClickEvent(screen, slot));
         }
     }
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
-    private void frosty$onKeyPressed(KeyEvent input, CallbackInfoReturnable<Boolean> cir) {
+    private void revampes$onKeyPressed(KeyEvent input, CallbackInfoReturnable<Boolean> cir) {
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
-        ScreenKeyPressEvent event = Frosty.EVENT_BUS.post(
+        ScreenKeyPressEvent event = Revampes.EVENT_BUS.post(
                 new ScreenKeyPressEvent(screen, input.key(), input.scancode(), input.modifiers())
         );
 

@@ -3,7 +3,7 @@ package xyz.revampes.Revamp.utility.kuudra.profit;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import xyz.revampes.Revamp.Frosty;
+import xyz.revampes.Revamp.Revampes;
 
 import java.net.URI;
 import java.net.URLEncoder;
@@ -40,7 +40,7 @@ public class AuctionPriceProvider implements PriceProvider {
     private final Set<String> resolving = ConcurrentHashMap.newKeySet();
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
-        Thread thread = new Thread(r, "frosty-lowest-bin");
+        Thread thread = new Thread(r, "revampes-lowest-bin");
         thread.setDaemon(true);
         return thread;
     });
@@ -112,7 +112,7 @@ public class AuctionPriceProvider implements PriceProvider {
             prices.put(itemId, lowest == null ? 0D : Math.max(0D, lowest.getAsDouble()));
         } catch (Exception e) {
             failedAt.put(itemId, System.currentTimeMillis());
-            Frosty.LOGGER.debug("Failed resolving lowest BIN for {}", itemId, e);
+            Revampes.LOGGER.debug("Failed resolving lowest BIN for {}", itemId, e);
         }
     }
 }

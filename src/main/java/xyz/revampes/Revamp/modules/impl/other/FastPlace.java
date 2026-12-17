@@ -18,8 +18,8 @@ public class FastPlace extends Module {
 
     @EventHandler
     public void onPreUpdate(PreUpdateEvent event) {
-        if (((MinecraftAccessor)mc).frosty$getRightClickDelay() > delay.getInput()) {
-            ((MinecraftAccessor)mc).frosty$setRightClickDelay((int) delay.getInput());
+        if (((MinecraftAccessor)mc).revampes$getRightClickDelay() > delay.getInput()) {
+            ((MinecraftAccessor)mc).revampes$setRightClickDelay((int) delay.getInput());
         }
     }
 }
