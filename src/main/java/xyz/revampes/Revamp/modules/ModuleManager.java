@@ -107,7 +107,7 @@ public class ModuleManager {
     public static GuiMove guiMove;
     public static UI ui;
     public static HUD hud;
-    public static Velocity velocity;
+    // public static Velocity velocity;
 //    public static BlockOverlay blockOverlay;
     public static AutoReconnect autoReconnect;
     public static ChatCommands chatCommands;
@@ -219,7 +219,7 @@ public class ModuleManager {
 //        this.addModule(chLobbySwitcher = new CHLobbySwitcher());
         this.addModule(hud = new HUD());
         this.addModule(sprint = new Sprint());
-        this.addModule(velocity = new Velocity());
+        // this.addModule(velocity = new Velocity());
         this.addModule(antiDebuff = new AntiDebuff());
         this.addModule(fullbright = new Fullbright());
         this.addModule(noHurtCam = new NoHurtCam());

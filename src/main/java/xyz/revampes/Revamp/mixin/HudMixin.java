@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.scores.Objective;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -75,6 +76,18 @@ public abstract class HudMixin {
     @Inject(method = "extractConfusionOverlay", at = @At("HEAD"), cancellable = true)
     private void onExtractNausea(GuiGraphicsExtractor graphics, float strength, CallbackInfo ci) {
         if (ModuleManager.antiDebuff.isEnabled() && ModuleManager.antiDebuff.nausea.isToggled()) ci.cancel();
+    }
+
+    /**
+     * Hides the vanilla blindness / darkness screen overlay ({@code GUI_BLINDNESS_OVERLAY}).
+     * The camera-side effect (fog + world darkening) is filtered in {@code CameraMixin}.
+     */
+    @Inject(method = "extractTextureOverlay", at = @At("HEAD"), cancellable = true)
+    private void onExtractTextureOverlay(GuiGraphicsExtractor graphics, Identifier texture, float opacity, CallbackInfo ci) {
+        if (!ModuleManager.antiDebuff.isEnabled() || !ModuleManager.antiDebuff.antiBlind.isToggled()) return;
+        if (texture == null) return;
+        String path = texture.getPath();
+        if (path.contains("blindness") || path.contains("darkness")) ci.cancel();
     }
 
     @Inject(method = "onDisconnected", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/ChatComponent;clearMessages(Z)V"), cancellable = true)

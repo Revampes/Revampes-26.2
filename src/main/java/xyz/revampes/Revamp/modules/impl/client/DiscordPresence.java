@@ -11,6 +11,9 @@ import java.util.concurrent.TimeUnit;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
+
 import xyz.revampes.Revamp.Frosty;
 import xyz.revampes.Revamp.modules.Module;
 import xyz.revampes.Revamp.settings.impl.ActionButtonSetting;
@@ -61,10 +64,38 @@ public class DiscordPresence extends Module {
         if (now - lastSnapshotAt < 2000) return;
         lastSnapshotAt = now;
 
+        ActivitySnapshot next = buildSnapshot();
+        if (!next.equals(snapshot)) {
+            snapshot = next;
+            // Push a change immediately instead of waiting for the next IPC tick (2s).
+            discord.updateImmediately(snapshot, sessionStartedAt);
+            return;
+        }
+        discord.update(snapshot, sessionStartedAt);
+    }
+
+    /**
+     * Builds the presence from the live client state.
+     * <p>
+     * The activity is only read while the player is actually in a world (not on the title screen /
+     * disconnect or multiplayer menu). {@link LocationUtils} keeps caching the last tab-list area,
+     * so reading it outside a world would keep advertising the area the player left, which is
+     * exactly what must not happen.
+     */
+    private static ActivitySnapshot buildSnapshot() {
+        if (!isInWorld()) {
+            return new ActivitySnapshot("Main Menu", "Minecraft");
+        }
         String area = LocationUtils.getCurrentArea();
         String activity = findActivity(area, Utils.getScoreboardSidebarLines());
-        snapshot = new ActivitySnapshot(activity, area == null || area.isBlank() ? "Minecraft" : area);
-        discord.update(snapshot, sessionStartedAt);
+        return new ActivitySnapshot(activity, area == null || area.isBlank() ? "Minecraft" : area);
+    }
+
+    private static boolean isInWorld() {
+        if (mc.level == null || mc.player == null || mc.getConnection() == null) {
+            return false;
+        }
+        return !(mc.gui.screen() instanceof TitleScreen || mc.gui.screen() instanceof JoinMultiplayerScreen);
     }
 
     private static String findActivity(String area, List<String> scoreboard) {
@@ -120,6 +151,17 @@ public class DiscordPresence extends Module {
         synchronized void update(ActivitySnapshot snapshot, long startedAt) {
             latest = snapshot;
             this.startedAt = startedAt;
+        }
+
+        /** Updates the snapshot and submits it right away (used for world join / leave). */
+        void updateImmediately(ActivitySnapshot snapshot, long startedAt) {
+            update(snapshot, startedAt);
+            if (executor == null) return;
+            try {
+                executor.execute(this::sendLatest);
+            } catch (java.util.concurrent.RejectedExecutionException ignored) {
+                // executor was shut down between the null check and the submit
+            }
         }
 
         private synchronized void sendLatest() {

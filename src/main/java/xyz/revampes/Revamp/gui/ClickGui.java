@@ -56,8 +56,8 @@ public class ClickGui extends Screen {
         instance = this;
         float screenWidth = mc.getWindow().getGuiScaledWidth();
         float screenHeight = mc.getWindow().getGuiScaledHeight();
-        this.width = Math.min(940, screenWidth - 64);
-        this.height = Math.min(640, screenHeight - 64);
+        this.width = Math.min(760, screenWidth - 64);
+        this.height = Math.min(500, screenHeight - 64);
         this.x = (screenWidth - width) / 2f;
         this.y = (screenHeight - height) / 2f;
         this.dragging = false;
